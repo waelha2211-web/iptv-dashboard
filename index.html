@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📺 لوحة IPTV</title>
+  <meta name="description" content="لوحة IPTV مفتوحة المصدر مع تحديث تلقائي">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+</head>
+<body>
+  <header>
+    <h1>📺 لوحة IPTV</h1>
+    <input type="search" id="search" placeholder="🔍 ابحث عن قناة...">
+  </header>
+
+  <nav class="categories" id="categories"></nav>
+
+  <main>
+    <aside class="sidebar">
+      <div class="sidebar-section favorites-section">
+        <h3>⭐ المفضلة</h3>
+        <ul id="favList"><li class="empty">لا يوجد مفضلات بعد</li></ul>
+      </div>
+      <div class="sidebar-section channels-section">
+        <h2>📡 القنوات <span id="count"></span></h2>
+        <ul id="channelList"><li class="loading">⏳ جاري التحميل...</li></ul>
+      </div>
+    </aside>
+
+    <section class="player-area">
+      <div class="video-container">
+        <video id="video" controls playsinline></video>
+        <div id="nowPlaying">📺 اختر قناة للبدء</div>
+      </div>
+      <div class="player-info">
+        <h3 id="channelName">—</h3>
+        <button id="favBtn" disabled>☆ أضف للمفضلة</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
