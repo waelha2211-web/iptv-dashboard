@@ -1,0 +1,318 @@
+:root {
+  --bg: #0f1115;
+  --bg-alt: #181b22;
+  --bg-hover: #232732;
+  --border: #2a2f3a;
+  --text: #e6e8ec;
+  --text-dim: #9aa0ab;
+  --accent: #4f8cff;
+  --accent-hover: #6ba0ff;
+  --danger: #ff4f6d;
+  --success: #4fd18c;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  direction: rtl;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+header {
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+header h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#search {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+#search:focus { outline: none; border-color: var(--accent); }
+
+.categories {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  scrollbar-width: thin;
+}
+
+.cat-btn {
+  padding: 8px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text-dim);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.cat-btn:hover { color: var(--text); border-color: var(--accent); }
+.cat-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sidebar {
+  background: var(--bg-alt);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.favorites-section {
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  max-height: 160px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.favorites-section h3 {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+#favList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#favList .channel-item {
+  padding: 5px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+#favList .channel-item:hover { border-color: var(--accent); }
+
+#favList .empty, #favList .loading {
+  color: var(--text-dim);
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+.channels-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.channels-section h2 {
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#channelList {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  padding: 8px;
+}
+
+.channel-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.1s;
+  border: 1px solid transparent;
+}
+
+.channel-item:hover { background: var(--bg-hover); }
+.channel-item.playing { background: var(--bg-hover); border-color: var(--accent); }
+
+.ch-logo {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: 6px;
+  font-size: 18px;
+  overflow: hidden;
+}
+
+.ch-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+.ch-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.show-more {
+  text-align: center;
+  padding: 12px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.show-more:hover { background: var(--bg-hover); }
+
+.empty, .error, .loading {
+  padding: 20px;
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+  list-style: none;
+}
+
+.error { color: var(--danger); }
+
+.player-area {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg);
+  min-height: 0;
+}
+
+.video-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  position: relative;
+  min-height: 200px;
+}
+
+#video {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#nowPlaying {
+  position: absolute;
+  color: var(--text-dim);
+  font-size: 15px;
+  text-align: center;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.player-info {
+  padding: 12px 18px;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+#channelName {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+#favBtn {
+  padding: 8px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+#favBtn:hover:not(:disabled) { color: var(--text); border-color: var(--accent); }
+#favBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+#favBtn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 240px 1fr;
+  }
+  .sidebar {
+    order: 2;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+  .player-area { order: 1; }
+  .video-container { min-height: 180px; }
+  header h1 { font-size: 1rem; }
+  .favorites-section { max-height: 100px; }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
