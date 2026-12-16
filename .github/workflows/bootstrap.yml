@@ -863,6 +863,3 @@ jobs:
             git push
             echo "✅ تم رفع المشروع بنجاح"
           fi
-          on:
-  workflow_dispatch:
-  push:
