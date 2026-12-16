@@ -1,0 +1,4 @@
+name: Bootstrap IPTV Dashboard
+
+on:
+  workflow_dispatch:
