@@ -90,13 +90,35 @@ function channelMatches(channel, rawQuery) {
 }
 
 /* ===== Stream helpers ===== */
-function isHttpChannel(channel) {
-  return /^http:\/\//i.test(channel.url || '');
+// بروكسي MBC التجريبي على Cloudflare Workers: قنوات http محددة برابطها
+// الأصلي الدقيق تُشغَّل داخل اللوحة عبر رابط https من البروكسي المقيد
+// بقائمة سماح. MBC 2 وMBC Action غير مربوطتين لأن خادمهما يرد 403
+// لطلبات Cloudflare، فتبقيان http كما هما.
+const PROXY_STREAMS = {
+  'http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_power/index.m3u8':
+    'https://iptv-mbc-proxy.waelha2211.workers.dev/mbc-power/index.m3u8',
+  'http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_3/index.m3u8':
+    'https://iptv-mbc-proxy.waelha2211.workers.dev/mbc3/index.m3u8',
+  'http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_max/index.m3u8':
+    'https://iptv-mbc-proxy.waelha2211.workers.dev/mbc-max/index.m3u8',
+  'http://edge01.cdn.omxx.net/live/ar/sa/mbc/mbc_variety/index.m3u8':
+    'https://iptv-mbc-proxy.waelha2211.workers.dev/mbc-variety/index.m3u8',
+};
+
+// رابط التشغيل داخل اللوحة: البروكسي للقنوات المربوطة، والأصلي لغيرها.
+// النسخ والتصدير والمفضلة تبقى على الرابط الأصلي كما هي.
+function playbackUrl(channel) {
+  return PROXY_STREAMS[channel.url] || channel.url;
 }
 
-// القنوات https هي القابلة للتجربة داخل المتصفح؛ http يحجبها المتصفح
+function isHttpChannel(channel) {
+  return /^http:\/\//i.test(channel.url || '') && !PROXY_STREAMS[channel.url];
+}
+
+// القنوات https والمربوطة بالبروكسي قابلة للتشغيل داخل المتصفح؛
+// بقية http يحجبها المتصفح
 function isBrowserPlayable(channel) {
-  return /^https:\/\//i.test(channel.url || '');
+  return /^https:\/\//i.test(channel.url || '') || Boolean(PROXY_STREAMS[channel.url]);
 }
 
 function isBrokenChannel(channel) {
@@ -404,11 +426,12 @@ function playChannel(channel) {
   video.removeAttribute('src');
   video.load();
 
-  const isHls = channel.url.toLowerCase().includes('.m3u8');
+  const streamUrl = playbackUrl(channel);
+  const isHls = streamUrl.toLowerCase().includes('.m3u8');
 
   if (isHls && window.Hls && Hls.isSupported()) {
     hls = new Hls({ enableWorker: true, lowLatencyMode: false });
-    hls.loadSource(channel.url);
+    hls.loadSource(streamUrl);
     hls.attachMedia(video);
     hls.on(Hls.Events.ERROR, (e, data) => {
       if (data.fatal) {
@@ -419,7 +442,7 @@ function playChannel(channel) {
       }
     });
   } else {
-    video.src = channel.url;
+    video.src = streamUrl;
   }
 
   video.onerror = () => {
