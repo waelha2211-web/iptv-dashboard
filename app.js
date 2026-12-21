@@ -6,11 +6,13 @@ let renderLimit = 500;
 let favorites = [];
 let currentChannel = null;
 let hls = null;
+let browserOnly = false;
 
 /* ===== Constants ===== */
 const PLAYLIST_LOCAL = 'playlists/merged.m3u';
 const PLAYLIST_FALLBACK = 'https://iptv-org.github.io/iptv/languages/ara.m3u';
 const FAV_KEY = 'iptv_favorites_v1';
+const MERGED_PLAYLIST_URL = 'https://iptv.kharbashat.cv/playlists/merged.m3u';
 
 /* ===== Categories ===== */
 const CATEGORIES = [
@@ -25,6 +27,167 @@ const CATEGORIES = [
   { id: 'documentary', label: 'وثائقي', keywords: ['documentary', 'doc', 'nat geo', 'national geographic', 'discovery', 'history', 'وثائقي'] },
   { id: 'general', label: 'عام', keywords: ['general', 'عام', 'mbc1', 'mbc4', 'mbc5', 'dubai', 'abu dhabi', 'saudi', 'sbc', 'الوطنية', 'dmc', 'cbc'] }
 ];
+
+
+/* ===== Arabic-aware search ===== */
+// أسماء عربية بديلة لقنوات معروفة أسماؤها في القائمة بالإنجليزية
+const SEARCH_ALIASES = [
+  [['الجزيره', 'جزيره'], ['al jazeera', 'aljazeera']],
+  [['العربيه'], ['al arabiya', 'alarabiya']],
+  [['الحدث'], ['al hadath']],
+  [['سكاي نيوز'], ['sky news arabia', 'sky news']],
+  [['الميادين'], ['al mayadeen']],
+  [['المنار'], ['al manar']],
+  [['الجديد'], ['al jadeed']],
+  [['ام بي سي'], ['mbc']],
+  [['روتانا'], ['rotana']],
+  [['بي ان', 'بين سبورت'], ['bein', 'be in']],
+  [['او اس ان'], ['osn']],
+  [['الشارقه'], ['sharjah']],
+  [['دبي'], ['dubai']],
+  [['ابوظبي', 'ابو ظبي'], ['abu dhabi']],
+  [['السعوديه'], ['saudi']],
+  [['الاخباريه'], ['al ekhbariya', 'ekhbariya', 'al ikhbariya']],
+  [['القران'], ['quran']],
+  [['ناشيونال جيوغرافيك', 'ناشيونال'], ['national geographic', 'nat geo']],
+  [['سبيستون'], ['spacetoon']],
+  [['طيور الجنه'], ['toyor']],
+  [['كراميش'], ['karameesh']],
+  [['وناسه'], ['wanasah', 'wanasa']],
+  [['المجد'], ['almajd', 'al majd']],
+  [['الرساله'], ['al resalah', 'alresalah']],
+  [['اقرا'], ['iqra']]
+];
+
+function normalizeText(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/[ً-ٰٟ]/g, '')      // التشكيل
+    .replace(/ـ/g, '')                     // التطويل
+    .replace(/[إأآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function channelMatches(channel, rawQuery) {
+  const query = normalizeText(rawQuery);
+  if (!query) return true;
+  const haystack = normalizeText(`${channel.name || ''} ${channel.group || ''}`);
+  if (haystack.includes(query)) return true;
+  for (const [aliases, targets] of SEARCH_ALIASES) {
+    const hit = aliases.some(alias => {
+      const a = normalizeText(alias);
+      return query.includes(a) || (query.length >= 3 && a.includes(query));
+    });
+    if (hit && targets.some(t => haystack.includes(normalizeText(t)))) return true;
+  }
+  return false;
+}
+
+/* ===== Stream helpers ===== */
+function isHttpChannel(channel) {
+  return /^http:\/\//i.test(channel.url || '');
+}
+
+// القنوات https هي القابلة للتجربة داخل المتصفح؛ http يحجبها المتصفح
+function isBrowserPlayable(channel) {
+  return /^https:\/\//i.test(channel.url || '');
+}
+
+function isBrokenChannel(channel) {
+  const name = (channel.name || '').trim();
+  if (!name || !channel.url) return true;
+  if (/group-title=|like gecko|chrome\/\d|mozilla\/|user-agent/i.test(name)) return true;
+  if (name.includes('",') || name.length > 140) return true;
+  return false;
+}
+
+function cleanChannels(channels) {
+  const seen = new Set();
+  return channels.filter(ch => {
+    if (isBrokenChannel(ch)) return false;
+    if (seen.has(ch.url)) return false;
+    seen.add(ch.url);
+    return true;
+  });
+}
+
+function logoInitial(name) {
+  const clean = String(name || '').replace(/^[^\p{L}\p{N}]+/u, '');
+  return clean ? clean[0].toUpperCase() : '📺';
+}
+
+/* ===== Clipboard / toast / export ===== */
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => { toast.hidden = true; }, 2600);
+}
+
+async function copyText(text, successMessage) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    // بديل عند رفض إذن الحافظة
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    if (!ok) {
+      showToast('تعذّر النسخ تلقائياً — انسخ الرابط يدوياً: ' + text);
+      return false;
+    }
+  }
+  showToast(successMessage || 'تم النسخ ✅');
+  return true;
+}
+
+function buildM3U(channels) {
+  const lines = ['#EXTM3U'];
+  channels.forEach(ch => {
+    const cat = CATEGORIES.find(c => c.id === ch.category);
+    const group = (ch.group || (cat ? cat.label : 'عام')).replace(/"/g, "'");
+    const name = String(ch.name || 'قناة').replace(/[\r\n,]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const logo = ch.logo ? ` tvg-logo="${String(ch.logo).replace(/"/g, '%22')}"` : '';
+    lines.push(`#EXTINF:-1${logo} group-title="${group}",${name}`);
+    lines.push(ch.url);
+  });
+  return lines.join('\n') + '\n';
+}
+
+function downloadM3U(channels, filename) {
+  if (!channels.length) {
+    showToast('لا توجد قنوات للتصدير');
+    return;
+  }
+  const blob = new Blob([buildM3U(channels)], { type: 'audio/x-mpegurl;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast(`تم تصدير ${channels.length} قناة ✅`);
+}
+
+function favoriteChannels() {
+  return allChannels.filter(ch => favorites.includes(ch.url));
+}
 
 /* ===== M3U Parser ===== */
 function parseM3U(text) {
@@ -133,16 +296,26 @@ function renderCategories() {
 }
 
 function applyFilters() {
-  const search = document.getElementById('search').value.toLowerCase().trim();
+  const search = document.getElementById('search').value.trim();
   renderLimit = 500;
 
   filteredChannels = allChannels.filter(ch => {
     if (currentCategory !== 'all' && ch.category !== currentCategory) return false;
-    if (search && !ch.name.toLowerCase().includes(search)) return false;
+    if (browserOnly && !isBrowserPlayable(ch)) return false;
+    if (search && !channelMatches(ch, search)) return false;
     return true;
   });
 
   renderChannels();
+}
+
+function renderStats() {
+  const el = document.getElementById('stats');
+  if (!el) return;
+  const playable = allChannels.filter(isBrowserPlayable).length;
+  el.textContent = allChannels.length
+    ? `${allChannels.length} قناة · ${playable} تشتغل داخل المتصفح`
+    : '';
 }
 
 function renderChannels() {
@@ -150,7 +323,7 @@ function renderChannels() {
   document.getElementById('count').textContent = `(${filteredChannels.length})`;
 
   if (filteredChannels.length === 0) {
-    list.innerHTML = '<li class="empty">لا توجد نتائج</li>';
+    list.innerHTML = '<li class="empty">لا توجد نتائج مطابقة.<br>جرّب الاسم بالإنجليزية (مثل Al Jazeera) أو كلمة أقصر، أو أوقف فلتر «تشتغل داخل المتصفح فقط».</li>';
     return;
   }
 
@@ -164,9 +337,11 @@ function renderChannels() {
     if (currentChannel && currentChannel.url === ch.url) {
       li.classList.add('playing');
     }
+    const initial = logoInitial(ch.name);
     li.innerHTML = `
-      <span class="ch-logo">${ch.logo ? `<img src="${escapeAttr(ch.logo)}" alt="" loading="lazy" onerror="this.parentElement.textContent='📺'">` : '📺'}</span>
+      <span class="ch-logo" data-initial="${escapeAttr(initial)}">${ch.logo ? `<img src="${escapeAttr(ch.logo)}" alt="" loading="lazy" onerror="this.parentElement.textContent=this.parentElement.dataset.initial">` : escapeHtml(initial)}</span>
       <span class="ch-name">${escapeHtml(ch.name)}</span>
+      ${isHttpChannel(ch) ? '<span class="http-badge" title="رابط غير مشفّر http — يحجب المتصفح تشغيله، شغّله من برنامج IPTV">http</span>' : ''}
     `;
     li.onclick = () => playChannel(ch);
     frag.appendChild(li);
@@ -187,12 +362,38 @@ function renderChannels() {
 }
 
 /* ===== Player ===== */
+function showPlayerMsg(message) {
+  const box = document.getElementById('playerMsg');
+  document.getElementById('playerMsgText').textContent = message;
+  box.hidden = false;
+}
+
+function hidePlayerMsg() {
+  document.getElementById('playerMsg').hidden = true;
+}
+
 function playChannel(channel) {
   const video = document.getElementById('video');
   const nowPlaying = document.getElementById('nowPlaying');
 
   currentChannel = channel;
   document.getElementById('channelName').textContent = channel.name;
+  hidePlayerMsg();
+
+  if (isHttpChannel(channel)) {
+    // المتصفح يحجب البث غير المشفّر من صفحة آمنة، فنشرح بدل محاولة فاشلة صامتة
+    if (hls) { hls.destroy(); hls = null; }
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    nowPlaying.textContent = '🔒 هذه القناة لا تشتغل داخل المتصفح';
+    nowPlaying.style.display = 'block';
+    showPlayerMsg('رابط هذه القناة غير مشفّر (http)، والمتصفح يحجب تشغيله من صفحة آمنة. انسخ رابط البث وشغّله في برنامج IPTV مثل TiviMate أو VLC، أو فعّل فلتر «تشتغل داخل المتصفح فقط».');
+    updateFavBtn();
+    renderChannels();
+    return;
+  }
+
   nowPlaying.style.display = 'none';
 
   if (hls) {
@@ -214,11 +415,19 @@ function playChannel(channel) {
         console.error('HLS error:', data);
         nowPlaying.textContent = '⚠️ تعذر تشغيل هذه القناة';
         nowPlaying.style.display = 'block';
+        showPlayerMsg('تعذّر تشغيل هذه القناة داخل المتصفح (قد يكون المصدر متوقفاً أو يرفض التشغيل هنا). انسخ رابط البث وجرّبه في برنامج IPTV، أو اختر قناة أخرى.');
       }
     });
   } else {
     video.src = channel.url;
   }
+
+  video.onerror = () => {
+    if (!currentChannel || currentChannel.url !== channel.url) return;
+    nowPlaying.textContent = '⚠️ تعذر تشغيل هذه القناة';
+    nowPlaying.style.display = 'block';
+    showPlayerMsg('تعذّر تشغيل هذه القناة داخل المتصفح (قد يكون المصدر متوقفاً أو يرفض التشغيل هنا). انسخ رابط البث وجرّبه في برنامج IPTV، أو اختر قناة أخرى.');
+  };
 
   video.play().catch(() => {
     console.log('Autoplay blocked - user must press play');
@@ -295,9 +504,10 @@ async function init() {
   favorites = loadFavorites();
 
   try {
-    allChannels = await loadPlaylist();
+    allChannels = cleanChannels(await loadPlaylist());
     allChannels.forEach(ch => ch.category = detectCategory(ch));
 
+    renderStats();
     renderCategories();
     applyFilters();
     renderFavorites();
@@ -311,5 +521,23 @@ async function init() {
 
 document.getElementById('search').addEventListener('input', applyFilters);
 document.getElementById('favBtn').addEventListener('click', toggleFavorite);
+document.getElementById('browserOnly').addEventListener('change', (e) => {
+  browserOnly = e.target.checked;
+  applyFilters();
+});
+document.getElementById('exportCurrentBtn').addEventListener('click', () =>
+  downloadM3U(filteredChannels, 'iptv-المعروض.m3u'));
+document.getElementById('exportFavBtn').addEventListener('click', () =>
+  downloadM3U(favoriteChannels(), 'iptv-المفضلة.m3u'));
+document.getElementById('copyStreamBtn').addEventListener('click', () => {
+  if (currentChannel) copyText(currentChannel.url, 'تم نسخ رابط البث ✅ الصقه في برنامج IPTV');
+});
+document.getElementById('copyMergedBtn').addEventListener('click', () =>
+  copyText(MERGED_PLAYLIST_URL, 'تم نسخ رابط القائمة المدمجة ✅'));
+document.getElementById('guideBtn').addEventListener('click', (e) => {
+  const guide = document.getElementById('guide');
+  guide.hidden = !guide.hidden;
+  e.currentTarget.setAttribute('aria-expanded', String(!guide.hidden));
+});
 
 init();
