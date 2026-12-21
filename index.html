@@ -11,10 +11,21 @@
 <body>
   <header>
     <h1>📺 لوحة IPTV</h1>
-    <input type="search" id="search" placeholder="🔍 ابحث عن قناة...">
+    <input type="search" id="search" placeholder="🔍 ابحث عن قناة... جرّب: الجزيرة أو Al Jazeera">
   </header>
 
   <nav class="categories" id="categories"></nav>
+
+  <div class="toolbar">
+    <label class="toggle" title="يخفي القنوات ذات الروابط غير المشفّرة http التي يحجبها المتصفح">
+      <input type="checkbox" id="browserOnly">
+      <span>تشتغل داخل المتصفح فقط</span>
+    </label>
+    <button id="exportCurrentBtn" class="tool-btn" type="button">⬇️ تصدير المعروض M3U</button>
+    <button id="exportFavBtn" class="tool-btn" type="button">⭐ تصدير المفضلة M3U</button>
+    <button id="guideBtn" class="tool-btn" type="button" aria-expanded="false">📖 دليل التركيب</button>
+    <span id="stats" class="stats"></span>
+  </div>
 
   <main>
     <aside class="sidebar">
@@ -33,12 +44,32 @@
         <video id="video" controls playsinline></video>
         <div id="nowPlaying">📺 اختر قناة للبدء</div>
       </div>
+      <div id="playerMsg" class="player-msg" hidden>
+        <span id="playerMsgText"></span>
+        <button id="copyStreamBtn" class="tool-btn" type="button">📋 انسخ رابط البث</button>
+      </div>
       <div class="player-info">
         <h3 id="channelName">—</h3>
         <button id="favBtn" disabled>☆ أضف للمفضلة</button>
       </div>
+      <section id="guide" class="guide" hidden>
+        <h3>📖 دليل التركيب</h3>
+        <p>رابط القائمة المدمجة الكاملة (تتحدث تلقائياً كل يوم):</p>
+        <div class="guide-url">
+          <code dir="ltr">https://iptv.kharbashat.cv/playlists/merged.m3u</code>
+          <button id="copyMergedBtn" class="tool-btn" type="button">📋 انسخ الرابط</button>
+        </div>
+        <ol>
+          <li><strong>TiviMate:</strong> الإعدادات ← قوائم التشغيل ← إضافة قائمة ← M3U URL ← الصق الرابط.</li>
+          <li><strong>IPTV Smarters:</strong> إضافة مستخدم ← Load Your Playlist ← اختر M3U URL والصق الرابط.</li>
+          <li><strong>VLC:</strong> الوسائط ← فتح بث شبكي ← الصق الرابط، أو افتح ملف M3U المصدَّر من هنا.</li>
+        </ol>
+        <p class="guide-note">القنوات المعلَّمة بشارة <span class="http-badge">http</span> روابطها غير مشفّرة، فيحجب المتصفح تشغيلها من صفحة آمنة؛ شغّلها من برنامج IPTV بعد نسخ رابط البث أو تصدير القائمة.</p>
+      </section>
     </section>
   </main>
+
+  <div id="toast" class="toast" hidden></div>
 
   <script src="app.js"></script>
 </body>
