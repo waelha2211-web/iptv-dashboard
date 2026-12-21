@@ -297,19 +297,78 @@ main {
 #favBtn.active { background: var(--accent); color: white; border-color: var(--accent); }
 
 @media (max-width: 768px) {
+  /* الهاتف: الصفحة نفسها تتمّرر، والمشغّل يلتصق أعلى الشاشة أثناء تصفح القنوات.
+     قبلاً كان body مقفلاً بـ overflow:hidden والقائمة محصورة بارتفاع متبقٍّ
+     انضغط حتى اختفت القنوات أسفل الشاشة دون أي تمرير ممكن. */
+  html, body { height: auto; }
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100dvh;
+  }
+  header {
+    padding: 8px 10px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  header h1 { font-size: 0.95rem; }
+  #search {
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .categories { padding: 8px 10px; }
+  .cat-btn { padding: 6px 12px; }
   main {
-    grid-template-columns: 1fr;
-    grid-template-rows: 240px 1fr;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    overflow: visible;
+  }
+  /* display:contents يجعل أبناء المشغّل عناصر مباشرة في main،
+     فيلتصق الفيديو أعلى الصفحة طوال تمرير قائمة القنوات */
+  .player-area { display: contents; }
+  .video-container {
+    order: 1;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    flex: none;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    max-height: 56dvh;
+  }
+  .player-msg { order: 2; }
+  .player-info {
+    order: 3;
+    padding: 8px 12px;
+  }
+  .guide {
+    order: 4;
+    max-height: none;
+    overflow: visible;
   }
   .sidebar {
-    order: 2;
+    order: 5;
+    flex: none;
+    overflow: visible;
     border-left: none;
     border-top: 1px solid var(--border);
   }
-  .player-area { order: 1; }
-  .video-container { min-height: 180px; }
-  header h1 { font-size: 1rem; }
-  .favorites-section { max-height: 100px; }
+  .favorites-section {
+    max-height: 88px;
+    padding: 8px 12px;
+  }
+  .channels-section {
+    flex: none;
+    overflow: visible;
+  }
+  #channelList {
+    flex: none;
+    overflow: visible;
+    padding: 6px 8px 24px;
+  }
+  .channel-item { padding: 9px 10px; }
 }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
@@ -444,7 +503,15 @@ main {
 .toast[hidden] { display: none; }
 
 @media (max-width: 768px) {
-  .toolbar { padding: 8px 10px; }
-  .stats { margin-inline-start: 0; width: 100%; }
-  .tool-btn { padding: 7px 9px; font-size: 12px; }
+  .toolbar {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .toggle { font-size: 12.5px; }
+  .stats {
+    margin-inline-start: 0;
+    width: 100%;
+    font-size: 11.5px;
+  }
+  .tool-btn { padding: 6px 8px; font-size: 12px; }
 }
