@@ -56,7 +56,19 @@ const SEARCH_ALIASES = [
   [['وناسه'], ['wanasah', 'wanasa']],
   [['المجد'], ['almajd', 'al majd']],
   [['الرساله'], ['al resalah', 'alresalah']],
-  [['اقرا'], ['iqra']]
+  [['اقرا'], ['iqra']],
+  [['الجزيره الانجليزيه', 'جزيره انجليزيه'], ['al jazeera english', 'aljazeeraenglish']],
+  [['الكويت', 'تلفزيون الكويت'], ['ktv', 'kuwait']],
+  [['روداو'], ['rudaw']],
+  [['السومريه'], ['alsumaria', 'al sumaria']],
+  [['رؤيا', 'رويا'], ['roya']],
+  [['نسمة', 'نسمه'], ['nessma']],
+  [['الاولى المغربيه'], ['al aoula']],
+  [['صدى البلد'], ['sada el balad']],
+  [['الحياه'], ['al hayah']],
+  [['الاقصى'], ['al aqsa', 'alaqsa']],
+  [['ان بي ان'], ['nbn']],
+  [['ال بي سي اي', 'ال بي سي'], ['lbc international', 'lbci']]
 ];
 
 function normalizeText(value) {

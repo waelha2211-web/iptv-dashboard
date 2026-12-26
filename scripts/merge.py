@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """دمج عدة قوائم M3U مع إزالة التكرار حسب الرابط.
 
+روابط playlists/excluded-dead.txt (مؤكد موتها بفحوصات متكررة) تُستبعد
+بالرابط الدقيق، وplaylists/arabic-extra.m3u إضافات عربية مُتحقق منها يدوياً
+لا يمسّها التحديث اليومي (يحدّث خمسة ملفات مصدر فقط).
+
 قاعدتان إضافيتان لقنوات http (المتصفح يحجبها من صفحة https):
 1) إذا وُجدت القناة نفسها بنسخة https (نفس tvg-id أو نفس الاسم المطبّع
    مطابقة مؤكدة) تُحذف نسخة http المكررة ويُحتفظ بـhttps فقط.
@@ -255,10 +259,31 @@ def upgrade_http_schemes(entries):
     return entries, probed, len(upgraded_idx), time.monotonic() - start
 
 
+def load_excluded_urls(playlist_dir):
+    """روابط مؤكد موتها (excluded-dead.txt) تُستبعد من الدمج.
+
+    سطر لكل رابط، وأسطر # تعليقات. الملف اختياري: غيابه يعني لا استبعاد.
+    الاستبعاد بالرابط الدقيق فقط، فنسخة أخرى شغالة من القناة نفسها تبقى.
+    """
+    path = os.path.join(playlist_dir, 'excluded-dead.txt')
+    excluded = set()
+    try:
+        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#'):
+                    excluded.add(line)
+    except FileNotFoundError:
+        pass
+    return excluded
+
+
 def main():
     playlist_dir = sys.argv[1] if len(sys.argv) > 1 else 'playlists'
     out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(playlist_dir, 'merged.m3u')
 
+    excluded_urls = load_excluded_urls(playlist_dir)
+    excluded_count = 0
     seen_urls = set()
     entries = []
 
@@ -270,6 +295,9 @@ def main():
 
         path = os.path.join(playlist_dir, fname)
         for meta, url in parse_m3u(path):
+            if url in excluded_urls:
+                excluded_count += 1
+                continue
             if url in seen_urls or is_broken_entry(meta):
                 continue
             seen_urls.add(url)
@@ -289,6 +317,7 @@ def main():
         f.write('\n')
 
     print(f"✅ تم دمج {len(entries)} قناة فريدة في {out_path}")
+    print(f"🚫 استُبعد {excluded_count} رابط مؤكد موته من excluded-dead.txt")
     print(f"🧹 حُذف {dropped} مكرر http له بديل https مؤكد")
     print(f"🔒 فُحص {probed} رابط http لتبديل المخطط، بُدّل {upgraded} إلى https "
           f"(زمن الفحص {probe_seconds:.1f} ثانية)")
