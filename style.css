@@ -11,6 +11,8 @@
   --success: #4fd18c;
   /* ارتفاع الشريط العلوي، يقيسه app.js ويضبطه عند تغيير العرض */
   --header-height: 64px;
+  /* ارتفاع المشغّل الملتصق داخل المكتبة، يقيسه app.js؛ صفر بلا مشغّل */
+  --library-player-height: 0px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -649,13 +651,25 @@ a.library-play { text-decoration: none; display: inline-block; }
   width: min(880px, 100%);
   margin-inline: auto;
 }
+/* على سطح المكتب المكتبة تتمّرر داخلياً والمشغّل وحده ملتصق بأعلاها،
+   فيهبط زر الرجوع تحت المشغّل لا خلفه عند فتح مسلسل */
+#libraryGrid { scroll-margin-top: calc(var(--library-player-height) + 12px); }
 .tool-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 @media (max-width: 768px) {
   /* على الهاتف الصفحة نفسها تتمّرر، فلا حاوية تمرير داخلية للمكتبة
      حتى يلتصق المشغّل أعلى الشاشة أثناء تصفح البطاقات تحته */
   .library { overflow-y: visible; }
   /* المشغّل الملتصق يقف تحت الشريط العلوي الظاهر دائماً، لا فوقه */
-  .library .player-area { top: var(--header-height); }
+  .library .player-area {
+    top: var(--header-height);
+    scroll-margin-top: calc(var(--header-height) + 12px);
+  }
+  /* فتح مسلسل يمرّر الشبكة لبدايتها: على الهاتف الصفحة تتمّرر،
+     فيلزم هامش بمقدار الشريط العلوي والمشغّل الملتصق معاً حتى
+     لا يندفن زر «رجوع لكل المسلسلات» تحتهما */
+  #libraryGrid {
+    scroll-margin-top: calc(var(--header-height) + var(--library-player-height) + 12px);
+  }
 }
 .library .video-container iframe { min-height: 0; }
 /* عناوين المسلسلات فوق حلقاتها داخل شبكة المكتبة */

@@ -757,6 +757,7 @@ function renderLibrary() {
     card.onclick = () => {
       openSeries = group.series;
       renderLibrary();
+      syncStickyHeights();
       document.getElementById('libraryGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     grid.appendChild(card);
@@ -793,6 +794,7 @@ function movePlayerToLibrary() {
   if (player && library && player.parentElement !== library) {
     library.insertBefore(player, library.firstChild);
   }
+  syncStickyHeights();
 }
 
 function restorePlayerToChannels() {
@@ -801,6 +803,7 @@ function restorePlayerToChannels() {
   if (player && main && player.parentElement !== main) {
     main.appendChild(player);
   }
+  syncStickyHeights();
 }
 
 function playLibraryItem(item) {
@@ -832,6 +835,7 @@ function playLibraryItem(item) {
     video.play().catch(() => {});
   }
   showView('library');
+  syncStickyHeights();
   document.querySelector('.player-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -905,17 +909,32 @@ function showView(view) {
 }
 // الشريط العلوي يبقى ظاهراً دائماً (sticky)، والمشغّل الملتصق يقف
 // تحته لا فوقه حتى يبقى الرجوع للرئيسية ممكناً أثناء التشغيل
-// والتمرير. ارتفاع الشريط يختلف بين الهاتف وسطح المكتب، فنقيسه.
-function syncHeaderHeight() {
+// والتمرير. ارتفاعا الشريط والمشغّل يختلفان بين الهاتف وسطح
+// المكتب، فنقيسهما: هامش تمرير شبكة المكتبة (scroll-margin-top)
+// يحتاج ارتفاع المشغّل وهو داخل المكتبة حتى لا يندفن زر
+// «رجوع لكل المسلسلات» تحت الشريط أو المشغّل عند فتح مسلسل.
+function syncStickyHeights() {
   const header = document.querySelector('header');
   if (header) {
     document.documentElement.style.setProperty(
       '--header-height', `${header.offsetHeight}px`);
   }
+  const player = document.querySelector('.player-area');
+  const library = document.getElementById('library');
+  const inLibrary = player && library && player.parentElement === library;
+  document.documentElement.style.setProperty(
+    '--library-player-height', inLibrary ? `${player.offsetHeight}px` : '0px');
 }
-syncHeaderHeight();
-window.addEventListener('resize', syncHeaderHeight);
-window.addEventListener('load', syncHeaderHeight);
+syncStickyHeights();
+window.addEventListener('resize', syncStickyHeights);
+window.addEventListener('load', syncStickyHeights);
+if (window.ResizeObserver) {
+  const stickyObserver = new ResizeObserver(syncStickyHeights);
+  const headerEl = document.querySelector('header');
+  const playerEl = document.querySelector('.player-area');
+  if (headerEl) stickyObserver.observe(headerEl);
+  if (playerEl) stickyObserver.observe(playerEl);
+}
 
 // كلمة «لوحة IPTV» بالهيدر ترجع للصفحة الرئيسية من أي مكان:
 // عرض القنوات، بلا بحث، والمكتبة على مجموعاتها من أولها.
