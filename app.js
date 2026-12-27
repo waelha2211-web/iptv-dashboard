@@ -836,7 +836,10 @@ function playLibraryItem(item) {
   }
   showView('library');
   syncStickyHeights();
-  document.querySelector('.player-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // نمرّر الشبكة لا المشغّل: المشغّل ملتصق فيبقى ظاهراً، وهامش
+  // تمرير الشبكة يهبط بزر «رجوع لكل المسلسلات» تحته لا خلفه.
+  // التمرير للمشغّل نفسه كان يدفن الزر تحت المشغّل الملتصق.
+  document.getElementById('libraryGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function stopLibraryFrame() {

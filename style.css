@@ -639,21 +639,27 @@ a.library-play { text-decoration: none; display: inline-block; }
 }
 .library .video-container {
   flex: none;
-  width: min(880px, 100%);
+  /* سقف الارتفاع 45dvh حتى يبقى تحت المشغّل الملتصق مكان حقيقي
+     لتصفح البطاقات والتنقل بين المسلسلات أثناء التشغيل، خصوصاً
+     على سطح المكتب؛ والعرض مربوط به (80dvh = 45dvh × 16/9)
+     حتى تبقى نسبة 16/9 كما هي بدل انضغاط الصورة */
+  width: min(880px, 100%, 80dvh);
   margin-inline: auto;
   border-radius: 14px;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  max-height: 62dvh;
+  max-height: 45dvh;
   min-height: 0;
 }
 .library .player-info {
-  width: min(880px, 100%);
+  width: min(880px, 100%, 80dvh);
   margin-inline: auto;
 }
 /* على سطح المكتب المكتبة تتمّرر داخلياً والمشغّل وحده ملتصق بأعلاها،
-   فيهبط زر الرجوع تحت المشغّل لا خلفه عند فتح مسلسل */
-#libraryGrid { scroll-margin-top: calc(var(--library-player-height) + 12px); }
+   فيهبط زر الرجوع تحت المشغّل لا خلفه عند فتح مسلسل أو تشغيل حلقة.
+   الـ30px هي حشوة المكتبة العلوية (18px) التي يقف عندها المشغّل
+   الملتصق زائد فراغ 12px تحته */
+#libraryGrid { scroll-margin-top: calc(var(--library-player-height) + 30px); }
 .tool-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 @media (max-width: 768px) {
   /* على الهاتف الصفحة نفسها تتمّرر، فلا حاوية تمرير داخلية للمكتبة
