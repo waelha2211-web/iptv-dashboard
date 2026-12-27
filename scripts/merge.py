@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """دمج عدة قوائم M3U مع إزالة التكرار حسب الرابط.
 
+روابط playlists/excluded-dead.txt (مؤكد موتها بفحوصات متكررة) تُستبعد
+بالرابط الدقيق، وplaylists/arabic-extra.m3u إضافات عربية مُتحقق منها يدوياً
+لا يمسّها التحديث اليومي (يحدّث خمسة ملفات مصدر فقط).
+
 قاعدتان إضافيتان لقنوات http (المتصفح يحجبها من صفحة https):
 1) إذا وُجدت القناة نفسها بنسخة https (نفس tvg-id أو نفس الاسم المطبّع
    مطابقة مؤكدة) تُحذف نسخة http المكررة ويُحتفظ بـhttps فقط.
@@ -9,6 +13,7 @@
    http كما هو. حدود الفحص موثقة عند probe_https_upgrade أدناه.
 """
 import ipaddress
+import json
 import os
 import re
 import sys
@@ -255,10 +260,72 @@ def upgrade_http_schemes(entries):
     return entries, probed, len(upgraded_idx), time.monotonic() - start
 
 
+def load_excluded_urls(playlist_dir):
+    """روابط مؤكد موتها (excluded-dead.txt) تُستبعد من الدمج.
+
+    سطر لكل رابط، وأسطر # تعليقات. الملف اختياري: غيابه يعني لا استبعاد.
+    الاستبعاد بالرابط الدقيق فقط، فنسخة أخرى شغالة من القناة نفسها تبقى.
+    """
+    path = os.path.join(playlist_dir, 'excluded-dead.txt')
+    excluded = set()
+    try:
+        with open(path, 'r', encoding='utf-8', errors='ignore') as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith('#'):
+                    excluded.add(line)
+    except FileNotFoundError:
+        pass
+    return excluded
+
+
+CHANNELS_API_URL = 'https://iptv-org.github.io/api/channels.json'
+
+
+def write_channel_meta(entries, playlist_dir):
+    """يكتب channel-meta.json مضغوطاً: tvg-id -> [بلد, تصنيفات iptv-org].
+
+    اللوحة تستخدمه لتصنيف القنوات وإظهار البلد بدل «عام» لكل شيء.
+    عند فشل الجلب يبقى الملف القديم كما هو ولا يكسر الدمج.
+    """
+    ids = set()
+    for meta, _url in entries:
+        tvg_id, _name = extinf_parts(meta)
+        if tvg_id:
+            ids.add(tvg_id)
+    if not ids:
+        return 0
+    try:
+        req = urllib.request.Request(CHANNELS_API_URL, headers={
+            'User-Agent': 'Mozilla/5.0 (compatible; iptv-dashboard-merge/1.0)',
+            'Accept': 'application/json',
+        })
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            channels = json.loads(resp.read().decode('utf-8'))
+    except Exception as e:
+        print(f"تحذير: فشل جلب بيانات iptv-org ({e})، يبقى channel-meta.json القديم",
+              file=sys.stderr)
+        return 0
+    out = {}
+    for ch in channels:
+        cid = str(ch.get('id') or '').lower()
+        if cid in ids:
+            out[cid] = [str(ch.get('country') or '').lower(),
+                        ch.get('categories') or []]
+    if not out:
+        return 0
+    path = os.path.join(playlist_dir, 'channel-meta.json')
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+    return len(out)
+
+
 def main():
     playlist_dir = sys.argv[1] if len(sys.argv) > 1 else 'playlists'
     out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(playlist_dir, 'merged.m3u')
 
+    excluded_urls = load_excluded_urls(playlist_dir)
+    excluded_count = 0
     seen_urls = set()
     entries = []
 
@@ -270,6 +337,9 @@ def main():
 
         path = os.path.join(playlist_dir, fname)
         for meta, url in parse_m3u(path):
+            if url in excluded_urls:
+                excluded_count += 1
+                continue
             if url in seen_urls or is_broken_entry(meta):
                 continue
             seen_urls.add(url)
@@ -289,9 +359,13 @@ def main():
         f.write('\n')
 
     print(f"✅ تم دمج {len(entries)} قناة فريدة في {out_path}")
+    print(f"🚫 استُبعد {excluded_count} رابط مؤكد موته من excluded-dead.txt")
     print(f"🧹 حُذف {dropped} مكرر http له بديل https مؤكد")
     print(f"🔒 فُحص {probed} رابط http لتبديل المخطط، بُدّل {upgraded} إلى https "
           f"(زمن الفحص {probe_seconds:.1f} ثانية)")
+    meta_count = write_channel_meta(entries, playlist_dir)
+    if meta_count:
+        print(f"🏷️ كُتبت بيانات {meta_count} قناة في channel-meta.json")
 
 
 if __name__ == '__main__':

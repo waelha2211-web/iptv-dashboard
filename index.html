@@ -43,11 +43,14 @@
     </label>
     <button id="exportCurrentBtn" class="tool-btn" type="button">⬇️ تصدير المعروض M3U</button>
     <button id="exportFavBtn" class="tool-btn" type="button">⭐ تصدير المفضلة M3U</button>
+    <button id="viewChannelsBtn" class="tool-btn active" type="button">📡 القنوات</button>
+    <button id="viewLibraryBtn" class="tool-btn" type="button">🎬 المكتبة</button>
+    <select id="countryFilter" class="tool-btn" aria-label="تصفية حسب البلد"><option value="all">🌍 كل البلدان</option></select>
     <button id="guideBtn" class="tool-btn" type="button" aria-expanded="false">📖 دليل التركيب</button>
     <span id="stats" class="stats"></span>
   </div>
 
-  <main>
+  <main id="channelsMain">
     <aside class="sidebar">
       <div class="sidebar-section favorites-section">
         <h3>⭐ المفضلة</h3>
@@ -62,6 +65,7 @@
     <section class="player-area">
       <div class="video-container">
         <video id="video" controls playsinline></video>
+        <iframe id="libraryFrame" title="مشغّل المكتبة" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" hidden></iframe>
         <div id="nowPlaying">📺 اختر قناة للبدء</div>
       </div>
       <div id="playerMsg" class="player-msg" hidden>
@@ -88,6 +92,16 @@
       </section>
     </section>
   </main>
+
+  <section class="library" id="library" hidden>
+    <div class="library-head">
+      <h2>🎬 مكتبة المسلسلات والأفلام</h2>
+      <input type="search" id="librarySearch" placeholder="🔍 ابحث في المكتبة...">
+    </div>
+    <p class="library-note">عناوين من مصادر قانونية فقط: تضمين يوتيوب الرسمي وملفات Internet Archive، وكل عنوان مكتوب مصدره وترخيصه.</p>
+    <nav class="categories library-filters" id="libraryFilters"></nav>
+    <div class="library-grid" id="libraryGrid"><p class="empty">⏳ جاري تحميل المكتبة...</p></div>
+  </section>
 
   <div id="toast" class="toast" hidden></div>
 

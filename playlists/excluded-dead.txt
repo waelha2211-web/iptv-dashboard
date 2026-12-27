@@ -1,0 +1,676 @@
+# قنوات مؤكد موتها بعد ثلاثة فحوصات (2026-12-26) — تُستبعد من القائمة المدمجة.
+# المعيار: فشل بالفحص الأول وبمحاولتين إضافيتين (404/410، DNS، رفض اتصال، TLS، 5xx).
+# الـ188 غير المؤكدة (timeout/حجب) والـ59 التي رجعت تشتغل ليست هنا وتبقى بالقائمة.
+# لحذف استبعاد: احذف سطر الرابط، فيعود مع التحديث اليومي التالي إن كان ما يزال بالمصادر.
+# 13 Entretención | Chile | http404/http404/http404
+https://origin.dpsgo.com/ssai/event/BBp0VeP6QtOOlH8nu3bWTg/master.m3u8
+# 13 Prime | Chile | http404/http404/http404
+https://origin.dpsgo.com/ssai/event/p4mmBxEzSmKAxY1GusOHrw/master.m3u8
+# 4 Fun TV Ⓢ | Poland | http404/http404/http404
+https://stream.4fun.tv:8888/sd/4fun_sd_high.m3u8
+# 8 Kanal Vitebsk Ⓢ | Belarus | fail/fail/refused
+http://95.46.208.8:24433/art
+# AB Channel | Italy | http404/http404/http404
+https://tsw.streamingwebtv24.it:1936/abchanneltv/abchanneltv/playlist.m3u8
+# ADtv Ⓢ | Portugal | http404/http404/http404
+https://playout172.livextend.cloud/liveiframe/_definst_/ngrp:liveartvabr_abr/playlist.m3u8
+# ART TV | Greece | http500/http500/http500
+https://rtmp.win:3696/live/arttvgrlive.m3u8
+# Abc Tv | Italy | http404/http404/http404
+https://diretta.arcapuglia.it:8080/live/abctv/index.m3u8
+# Abu Dhabi Sports 1 | United Arab Emirates | fail/fail/tls
+https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel1/HLS/index.m3u8
+# Abu Dhabi Sports 2 | United Arab Emirates | fail/fail/tls
+https://vo-live.cdb.cdn.orange.com/Content/Channel/AbuDhabiSportsChannel2/HLS/index.m3u8
+# Abu Dhabi TV | United Arab Emirates | fail/fail/dns
+http://admdn2.cdn.mangomolo.com/adtv/smil:adtv.stream.smil/chunklist.m3u8
+# Ada TV | Cyprus | http404/http404/http404
+https://yayin1.canlitv.fun/live/kibrisadatv.stream/playlist.m3u8
+# Aguacate TV | Venezuela | fail/fail/refused
+https://streamtv.intervenhosting.net:3040/hybrid/play.m3u8
+# Al Ekhbariya (1080p) | News | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/4.m3u8
+# Al Ghad Plus | Egypt | http404/http404/http404
+https://playlist.fasttvcdn.com/pl/ykvm3f2fhokwxqsurp9xcg/alghad-plus/playlist.m3u8
+# Al Janoub TV | News | http404/http404/http404
+https://live.alissahost.net/hls/test.m3u8
+# Al Maghribia (1080p) | General | http404/http404/http404
+http://185.9.2.18/chid_205/index.m3u8
+# Al Masriyah (1080p) | General | http404/http404/http404
+http://185.9.2.18/chid_247/index.m3u8
+# Al Quran Al Kareem TV (1080p) | Religious | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/7.m3u8
+# Al Saudiya (1080p) | General | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/2.m3u8
+# Al Sunnah Al Nabawiyah TV (1080p) | Religious | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/6.m3u8
+# Al-Naeem TV | Undefined | http404/http404/http404
+http://37.238.136.61/hls/stream.m3u8
+# Al-Rafidain TV (720p) [Not 24/7] | Religious | http502/http502/http502
+https://arrafidain.tvplayer.online/arrafidaintv/source/playlist.m3u8
+# Al-Rasheed | Iraq | http404/http404/http404
+https://media1.livaat.com/AL-RASHEED-HD/tracks-v1a1/playlist.m3u8
+# Alpo TV | Albania | fail/fail/tls
+https://5d00db0e0fcd5.streamlock.net/7236/7236/playlist.m3u8
+# Alþingi | Iceland | fail/fail/dns
+https://althingi-live.secure.footprint.net/althingi/live/index.m3u8
+# Antena 3 | Spain | fail/fail/refused
+http://177.10.184.193:8000/play/a06a/index.m3u8
+# Antenna 3 Massa | Italy | fail/fail/refused
+https://media2021.rtvweb.com/antenna3massa/a3/playlist.m3u8
+# Antenna 3 Veneto Nord Est | Italy | http404/http404/http404
+https://59d7d6f47d7fc.streamlock.net/antennatreveneto/antennatreveneto.stream/playlist.m3u8
+# Arabica TV (720p) | Music | http500/http500/http500
+http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8
+# Aragón TV Ⓢ | Spain | fail/fail/dns
+https://cartv.streaming.aranova.es/hls/live/aragontv_canal1.m3u8
+# Atreseries Ⓢ | Spain | fail/fail/refused
+http://181.78.109.48:8000/play/a00l/index.m3u8
+# Aunar | Argentina | http404/http404/tls
+https://5fb24b460df87.streamlock.net/live-cont.ar/mirador/playlist.m3u8
+# Ausbiz | Business | fail/fail/dns
+https://d9quh89lh7dtw.cloudfront.net/public-output/index.m3u8
+# BBC Doctor Who | VOD Italy | fail/fail/dns
+https://bbceu-doctorwho-1-it.samsung.wurl.tv/playlist.m3u8
+# Balti TV | Moldova | fail/fail/refused
+http://77.89.199.174:8000/play/1024/index.m3u8
+# Basilicata 1 Tv | Italy | http404/http404/http404
+http://77.68.40.210:8888/hls/basilicata1.m3u8
+# Baynounah TV | United Arab Emirates | fail/fail/tls
+https://vo-live.cdb.cdn.orange.com/Content/Channel/Baynounah/HLS/index.m3u8
+# Belarus 4 Vitebsk Ⓢ | Belarus | http404/http404/http404
+https://ngtrk.dc.beltelecom.by/vtv/bt4.stream/playlist.m3u8
+# BeritaSatu | Indonesia | fail/fail/dns
+https://b1news.beritasatumedia.com/Beritasatu/B1News_1280x720.m3u8
+# Bizzarro Movies | VOD Italy | fail/fail/dns
+https://minerva-bizzarromovies-1-it.samsung.wurl.tv/playlist.m3u8
+# ByoBlu | Italy | fail/fail/dns
+https://09bd1346f7a44cc9ac230cc1cb22ca4f.msvdn.net/live/S39249178/EnTK3KeeN1Eg/playlist.m3u8
+# CBC News | Canada | http404/http404/http404
+https://cbcnewshd-f.akamaihd.net/i/cbcnews_1@8981/index_2500_av-p.m3u8
+# CBC News Network | News | fail/fail/dns
+https://dai2.xumo.com/amagi_hls_data_xumo1212A-redboxcbcnews/CDN/playlist.m3u8
+# CNC3 | Trinidad | http404/http404/http404
+https://sktv-forwarders.7m.pl/get.php?x=CNC3
+# CNN Prima News | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=PrimaNews
+# CPAC (EN) | Canada | http503/http503/http503
+https://d7z3qjdsxbwoq.cloudfront.net/groupa/live/f9809cea-1e07-47cd-a94d-2ddd3e1351db/live.isml/.m3u8
+# CPAC (FR) | Canada | http404/http404/http404
+https://bcsecurelivehls-i.akamaihd.net/hls/live/680604/1242843915001_3/master.m3u8
+# CS Film | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=CS%20Film
+# CS History | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=CS%20History
+# CS Mystery | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=CS%20Mystery
+# Canal 2 CDR | Costa Rica | fail/fail/dns
+https://d3bgcstab9qhdz.cloudfront.net/hls/canal2.m3u8
+# Canal 4 Tenerife | Spain | http404/http404/http404
+https://videoserver.tmcreativos.com:19360/hkbpjryheu/hkbpjryheu.m3u8
+# Canal Sur Andalucía | Spain | http404/http404/http404
+https://d4oe4cnrgi9c9.cloudfront.net/master.m3u8
+# Canale 74 Sicilia | Italy | fail/fail/dns
+https://stream.cp.ets-sistemi.it:1936/canale74/canale74/playlist.m3u8
+# Canale Europa | VOD Italy | fail/fail/dns
+https://canaleeuropa-canaleeuropa-1-it.samsung.wurl.tv/playlist.m3u8
+# Carina Tv | Italy | fail/fail/refused
+https://samson.streamerr.co:8081/carinatv/index.m3u8
+# Chamber TV | Luxembourg | fail/fail/refused
+https://media02.webtvlive.eu/chd-edge/_definst_/smil:chamber_tv_hd.smil/playlist.m3u8
+# Cine.AR | Argentina | http404/http404/tls
+https://5fb24b460df87.streamlock.net/live-cont.ar/cinear/playlist.m3u8
+# Cinema Segreto | VOD Italy | fail/fail/dns
+https://minerva-cinemasegreto-1-it.samsung.wurl.tv/playlist.m3u8
+# City TV Ⓢ | Bulgaria | http404/http404/http404
+https://tv.city.bg/play/tshls/citytv/index.m3u8
+# Classico – Rakuten TV | VOD Italy | fail/fail/dns
+https://rakuten-classico-1-eu.rakuten.wurl.tv/playlist.m3u8
+# Clubbing TV | VOD Italy | fail/fail/dns
+https://clubbingtv-samsunguk.amagi.tv/playlist.m3u8
+# Commedia – Rakuten TV | VOD Italy | http404/http404/http404
+https://b8bc6c4b9be64bd6aeb3b92aa8521ed4.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6184/master.m3u8
+# Cool TV | North Macedonia | http404/http404/http404
+https://stream.nasatv.com.mk/cooltv/hls/cooltv_live.m3u8
+# Cusano News 7 | Italy | http404/http404/http404
+https://router.xdevel.com/video1s975363-1596/stream/playlist.m3u8
+# Deluxe Lounge HD | VOD Italy | http404/http404/http404
+https://d46c0ebf9ef94053848fdd7b1f2f6b90.mediatailor.eu-central-1.amazonaws.com/v1/master/81bfcafb76f9c947b24574657a9ce7fe14ad75c0/live-prod/9f58b8c3-80c1-11eb-908d-533d39655269/0/master.m3u8
+# DeporTV | Argentina | http404/http404/tls
+https://5fb24b460df87.streamlock.net/live-cont.ar/deportv/playlist.m3u8
+# Deportes13 Ⓖ | Chile | http404/http404/http404
+https://redirector.rudo.video/hls-video/ey6283je82983je9823je8jowowiekldk9838274/13d/13d.smil/playlist.m3u8
+# Di.Tv 92 | Italy | fail/fail/refused
+https://media2021.rtvweb.com/di_tv_92/live/playlist.m3u8
+# Documentari – Rakuten TV | VOD Italy | fail/fail/dns
+https://rakuten-documentaries-6-eu.rakuten.wurl.tv/playlist.m3u8
+# Docurama | USA | fail/fail/dns
+https://cinedigm.vo.llnwd.net/conssui/amagi_hls_data_xumo1234A-docuramaA/CDN/master.m3u8
+# Donna Shopping Tv | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/fascinotv/fascinotv/playlist.m3u8
+# Drammatico – Rakuten TV | VOD Italy | http404/http404/http404
+https://f84e0b1628464fab846160df957f269e.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6094/master.m3u8
+# Dubai One | United Arab Emirates | fail/fail/dns
+https://dminnvll.cdn.mangomolo.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8
+# Dubai Racing 1 | United Arab Emirates | fail/fail/dns
+https://dmisvthvll.cdn.mgmlcdn.com/events/smil:events.stream.smil/playlist.m3u8
+# Dubai Racing 2 | United Arab Emirates | fail/fail/dns
+https://dmithrvll.cdn.mangomolo.com/dubairacing/smil:dubairacing.smil/playlist.m3u8
+# Dubai Racing 3 | United Arab Emirates | fail/fail/dns
+https://dmithrvll.cdn.mangomolo.com/dubaimubasher/smil:dubaimubasher.smil/playlist.m3u8
+# Dubai Sports 1 | United Arab Emirates | fail/fail/dns
+https://dmitnthfr.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.stream.smil/chunklist.m3u8
+# Dubai Sports 2 | United Arab Emirates | fail/fail/dns
+https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd/smil:dubaisportshd.smil/index.m3u8
+# Dubai Sports 3 | United Arab Emirates | fail/fail/dns
+https://dmitwlvvll.cdn.mangomolo.com/dubaisportshd5/smil:dubaisportshd5.smil/index.m3u8
+# Dubai TV | United Arab Emirates | fail/fail/dns
+https://dmisxthvll.cdn.mgmlcdn.com/dubaitvht/smil:dubaitv.stream.smil/playlist.m3u8
+# Dubai TV International (1080p) | General | http404/http404/http404
+http://185.9.2.18/chid_139/index.m3u8
+# Dubai Zaman | United Arab Emirates | fail/fail/dns
+https://dmiffthvll.cdn.mangomolo.com/dubaizaman/smil:dubaizaman.stream.smil/playlist.m3u8
+# EEN | Belgium | fail/fail/dns
+https://live-vrt.rabah.net/groupc/live/8edf3bdf-7db3-41c3-a318-72cb7f82de66/live_aes.isml/playlist.m3u8
+# ERT 1 Ⓖ | Greece | http404/http404/http404
+https://ert-live.siliconweb.com/bpk-tv/ERT1/default/index.mpd
+# ERT 2 Ⓖ | Greece | http404/http404/http404
+https://ert-live.siliconweb.com/bpk-tv/ERT2/default/index.mpd
+# ERT 3 Ⓖ | Greece | http404/http404/http404
+https://ert-live.siliconweb.com/bpk-tv/ERT3/default/index.mpd
+# El Nueve | Argentina | fail/fail/refused
+http://45.226.28.9:8085/Live/18e292ea93b66c65c76707f07c489d61/local-canal9.playlist.m3u8
+# Elwatania TV (1080i) | General | fail/fail/dns
+https://livesstream.work.gd:5443/WebRTCApp/streams/stream.m3u8
+# Entella Tv | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net:443/EntellaTV/EntellaTV/playlist.m3u8
+# Epirus TV 1 | Greece | http500/http500/http500
+https://rtmp.win:3929/live/epiruslive.m3u8
+# Etna Espresso Channel | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net/Etnachannelponte/Etnachannelponte/playlist.m3u8
+# Euro | Greece | fail/fail/tls
+https://live20.bozztv.com/akamaissh101/ssh101/eurotvlive/playlist.m3u8
+# Euronews Georgia Ⓖ | Georgia | http404/http404/http404
+http://nue01-edge01.itdc.ge/euronewsgeorgia/mpegts
+# FTV One (民視第一台) | Taiwan | fail/fail/dns
+http://seb.sason.top/ptv/ftv.php?id=dy
+# FTV Taiwan (民視台灣台) | Taiwan | fail/fail/dns
+http://seb.sason.top/ptv/ftv.php?id=tw
+# FUEL TV | VOD Italy | fail/fail/dns
+https://fueltv-fueltv-6-it.samsung.wurl.com/manifest/playlist.m3u8
+# Family – Rakuten TV | VOD Italy | http404/http404/http404
+https://3315fc3e7276420f895e19cf807dbee1.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6215/master.m3u8
+# Fashion TV | VOD Italy | fail/fail/dns
+https://fashiontv-fashiontv-3-it.samsung.wurl.com/manifest/playlist.m3u8
+# Film Detective | VOD Movies (EN) | http404/http404/http404
+https://dai.google.com/linear/hls/event/OYH9J7rZSK2fabKXWAYcfA/master.m3u8
+# Film Top – Rakuten TV | VOD Italy | http404/http404/http404
+https://d4a4999341764c67a67e9ec9eb3790ab.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-5984/master.m3u8
+# Film d'azione – Rakuten TV | VOD Italy | http404/http404/http404
+https://87f2e2e5e7624e3bad85da1ca2ed31a7.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6067/master.m3u8
+# FilmRise Movies | VOD Movies (EN) | fail/fail/dns
+http://dai2.xumo.com/xumocdn/p=roku/amagi_hls_data_xumo1212A-filmrisefreemovies/CDN/playlist.m3u8
+# FilmRise Sci-Fi | VOD Movies (EN) | fail/fail/dns
+http://dai2.xumo.com/xumocdn/p=roku/amagi_hls_data_xumo1212A-rokufilmrisesci-fi/CDN/master.m3u8
+# Folk TV | North Macedonia | http404/http404/http404
+https://stream.nasatv.com.mk/folktv/hls/folktv_live.m3u8
+# Frikanalen | Norway | http404/http404/http404
+https://frikanalen.no/stream/index.m3u8
+# Full Moon | VOD Italy | fail/fail/dns
+https://minerva-fullmoon-1-it.samsung.wurl.tv/playlist.m3u8
+# GDS | Georgia | fail/fail/refused
+http://31.146.5.178:8087/play/a00a/index.m3u8
+# GS Channel | Italy | http404/http404/http404
+https://rst.saiuzwebnetwork.it:8081/retereggio/index.m3u8
+# GSTV | 日本 / Japan | fail/fail/dns
+https://gstv-tnz-gsmediastreaming.preview-jpea.channel.media.azure.net/dfd06b62-e9d1-4a7f-bcbb-89d2ecbc82ee/preview.ism/manifest(format=mpd-time-csf,audio-only=false)
+# Giovanni Paolo Tv | Italy | fail/fail/refused
+https://media2021.rtvweb.com/giovannipaolotv/web/chunklist_w663456797.m3u8
+# Grande Fratello Vip Regia 1 Ⓢ Ⓖ | VOD Italy | fail/fail/dns
+https://live3.msf.cdn.mediaset.net/content/dash_d0_clr_vos/live/channel(b7)/manifest.mpd
+# Grande Fratello Vip Regia 2 Ⓢ Ⓖ | VOD Italy | fail/fail/dns
+https://live3.msf.cdn.mediaset.net/content/dash_d0_clr_vos/live/channel(b8)/manifest.mpd
+# Grande Fratello Vip Regia un'ora fa Ⓢ Ⓖ | VOD Italy | fail/fail/dns
+https://live3.msf.cdn.mediaset.net/content/dash_d0_clr_vos/live/channel(b9)/manifest.mpd
+# HRT 1 Ⓖ | Croatia | http404/http404/http404
+https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/HRT1/default/index.mpd
+# HRT 2 Ⓖ | Croatia | http404/http404/http404
+https://bpcdnmanprod.nexttv.ht.hr/bpk-tv/HRT2/default/index.mpd
+# HRT 3 | Croatia | http404/http404/http404
+https://webtvstream.bhtelecom.ba/hls9/hrt3_1200.m3u8
+# Hawe TV Vitebsk Ⓢ | Belarus | fail/fail/refused
+http://95.46.208.8:26259/nashe
+# Hegyvidék TV (Buda TV) | Hungary | http404/http404/http404
+http://budatv.streaming.aiproduction.hu/playlist.m3u
+# Hlektra | Greece | fail/fail/tls
+https://live20.bozztv.com/giatv/giatv-hlektratv/hlektratv/playlist.m3u8
+# Holy Quran Radio (1080p) | General;Religious | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/13.m3u8
+# Humanity Documentari | VOD Italy | fail/http302/dns
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00712-alchimie-humanitydocit-samsungit/playlist.m3u8
+# IBN | Trinidad | http404/http404/http404
+https://sktv-forwarders.7m.pl/get.php?x=IBN
+# IranPress Ⓢ | Iran | fail/fail/dns
+https://live1.presstv.ir/live/iranpress/index.m3u8
+# Italia 7 | Italy | timeout/fail/http404
+https://5f11919dca3bd.streamlock.net/italia7/italia7/playlist.m3u8
+# Italia 8 Prestige | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/italia8prestige/italia8prestige/playlist.m3u8
+# Italia Channel | Italy | http404/http404/http404
+https://stream1.aswifi.it/italiachannel/stream/index.m3u8
+# Italian Fishing TV | VOD Italy | fail/fail/dns
+https://itftv-italianfishingtv-1-it.samsung.wurl.tv/playlist.m3u8
+# JOJ Cinema | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=JOJ%20Cinema
+# JOJ Family Ⓢ | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=JOJ%20Family
+# Jazz TV | North Macedonia | http404/http404/http404
+https://stream.nasatv.com.mk/jazztv/hls/jazztv_live.m3u8
+# KCTV | North Korea | fail/fail/dns
+https://kctv.koryofront.org/stream/index.m3u8
+# KSA Sports 1 (1080p) | Sports | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/9.m3u8
+# KSA Sports 2 (1080p) | Sports | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/10.m3u8
+# KSA Sports 3 (1080p) | Sports | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/16.m3u8
+# KSA Sports 4 (1080p) | Sports | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/17.m3u8
+# KTCA-DT5 | Weather | fail/fail/dns
+https://api.new.livestream.com/accounts/12638076/events/8488790/live.m3u8
+# Kanali 7 Ⓢ | Albania | http404/http404/http404
+https://fe.tring.al/delta/105/out/u/1200_1.m3u8
+# L'Altro Corriere Tv | Italy | fail/fail/dns
+https://stream.cp.ets-sistemi.it:1936/laltrocorriere-tv/laltrocorriere-tv/playlist.m3u8
+# LLBN TV Arabic (480p) | Religious | http404/http404/http404
+https://brightstar-arabic-pull-secure.akamaized.net/brightstararabic/stream.m3u8
+# LN24 | Belgium | fail/fail/dns
+https://live.cdn.ln24.be/out/v1/b191621c8b9a436cad37bb36a82d2e1c/index.m3u8
+# LTV1 | Latvia | fail/fail/dns
+https://ltvlive3167.bstrm.net/ltvlive/_definst_/ltvlive_ltv06_ltv1_g_x44_43186_default_1326_hls.smil/chunklist.m3u8
+# LTV7 Ⓖ | Latvia | fail/fail/dns
+https://ltvlive3167.bstrm.net/ltvlive/_definst_/ltvlive_ltv07_ltv7_g_eb0_43187_default_1327_hls.smil/chunklist.m3u8
+# La Trois | Belgium | http404/http404/http404
+http://145.239.5.177/330/index.m3u8
+# Libya Al Ahrar TV (1080p) | News | http404/http404/http404
+https://stream-hls.castr.net/64490fcefe045f1b63012886/live_22d9a1f0c69c11ee9441219c2cc6d61f/index.fmp4.m3u8
+# Love TV | North Macedonia | http404/http404/http404
+https://stream.nasatv.com.mk/lovetv/hls/lovetv_live.m3u8
+# Love in Venice | Italy | http404/http404/http404
+https://59d7d6f47d7fc.streamlock.net/loveinvenice/loveinvenice.stream/playlist.m3u8
+# Lucania Tv | Italy | http404/http404/http404
+https://cdn15.streamshow.it/cloud-lucaniatv/lucaniatv/playlist.m3u8
+# MONDO TV KIDS | VOD Italy | fail/fail/dns
+https://mondotv-mondotvkids-1-it.samsung.wurl.tv/playlist.m3u8
+# MVM NoticiasⓈ | Mexico | http404/http404/http404
+http://dcunilive21-lh.akamaihd.net/i/dclive_1@59479/index_1_av-p.m3u8
+# Marina TV (1080p) | Music | http404/http404/http404
+https://ffs.gulfsat.com/Marina-TV-HD/index.m3u8
+# Matrix Tv | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/GrandeItalia/GrandeItalia/playlist.m3u8
+# Mediterranea Tv | Italy | http404/http404/http404
+https://stream10.xdevel.com/video1s975675-1403/stream/playlist.m3u8
+# Medjugorje Tv Puglia | Italy | http404/http404/http404
+https://diretta.arcapuglia.it:8080/live/medjugorietv/index.m3u8
+# Melody FM (720p) [Not 24/7] | Music | http404/http404/http404
+https://cdn3.wowza.com/1/OVRrOWxXUEswS2Yv/eGVxSWZy/hls/live/playlist.m3u8
+# Mesogeios TV | Greece | http500/http500/http500
+https://rtmp.win:3793/live/mesogeiostvlive.m3u8
+# Minformo Tv | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net:443/MinformoTV/MinformoTV/playlist.m3u8
+# Mix Hollywood (1080p) | Movies | http404/http404/http404
+https://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8
+# Motor1TV | VOD Italy | fail/fail/dns
+https://motorsportnetwork-motor1tv-1-it.samsung.wurl.tv/playlist.m3u8
+# Mtavari Arkhi | Georgia | http404/http404/http404
+https://bozztv.com/36bay2/mtavariarxi/playlist.m3u8
+# Nablus TV (720p) [Not 24/7] | News | http404/http404/http404
+http://htvmada.mada.ps:8888/nabluslive/index.m3u8
+# National Geographic Abu Dhabi | United Arab Emirates | fail/fail/dns
+https://admdn2.cdn.mangomolo.com/nagtv/smil:nagtv.stream.smil/playlist.m3u8
+# News24 City | Italy | fail/fail/dns
+https://dc3.telesveva.com:4433/news24.mp4
+# Noor Dubai | United Arab Emirates | fail/fail/dns
+https://dmiffthvll.cdn.mangomolo.com/noordubaitv/smil:noordubaitv.smil/playlist.m3u8
+# Nuova Tv 2 | Italy | http404/http404/http404
+https://nuovatv.net:8443/tv2/stream.m3u8
+# Obieqtivi | Georgia | fail/fail/tls
+https://live20.bozztv.com/dvrfl05/gin-obieqtivitv/index.m3u8
+# Ofanto Tv | Italy | fail/fail/refused
+https://videostream.isgm.it:3276/live/tvofantolive.m3u8
+# Ora Tv | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net/OraTv/OraTv/playlist.m3u8
+# Panorama TV Ⓢ | Albania | http404/http404/http404
+http://198.244.188.94/panorama/livestream/playlist.m3u8
+# Planeta Junior | VOD Italy | fail/fail/dns
+https://deaplaneta-planetakidz-2-it.samsung.wurl.tv/playlist.m3u8
+# Planeta RTR Ⓢ | Belarus | fail/fail/dns
+https://a3569455801-s26881.cdn.ngenix.net/live/smil:rtrp.smil/chunklist_b1600000.m3u8
+# Pop Tv | Italy | http404/http404/http404
+https://stream1.aswifi.it/poptelevision/live/index.m3u8
+# Pos TV | Georgia | fail/fail/dns
+https://live.postv.media/stream/index.m3u8
+# Press TV | Iran | fail/fail/dns
+https://cdnlive.presstv.ir/cdnlive/smil:cdnlive.smil/playlist.m3u8
+# Prima Krimi | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=PrimaKrimi
+# Prima MAX | Czech Republic | http404/http404/http404
+https://sktv.mxnticek.eu/new/stream.php?ch=PrimaMax
+# Prima Tv Sicilia | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net/PrimaTV/PrimaTV/playlist.m3u8
+# Primantenna Torino | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/primantenna14/primantenna14/playlist.m3u8
+# Promovideo Tv | Italy | fail/fail/refused
+https://media2021.rtvweb.com/promovideo_web/promovideo/playlist.m3u8
+# Putnok Városi TV | Hungary | fail/fail/refused
+http://91.147.248.75:5080/LiveApp/streams/nvUds5LHykQyOVXZ1706907141950.m3u8
+# QVC | 日本 / Japan | fail/fail/dns
+https://cdn-live1.qvc.jp/iPhone/1501/1501.m3u8
+# QVC Beauty Ⓢ | UK | http404/http404/http404
+https://qvcuk-live.akamaized.net/hls/live/2097112/qby/3/3.m3u8
+# QVC Extra Ⓢ | UK | http404/http404/http404
+https://qvcuk-live.akamaized.net/hls/live/2097112/qex/3/3.m3u8
+# QVC Style Ⓢ | UK | http404/http404/http404
+https://qvcuk-live.akamaized.net/hls/live/2097112/qst/3/3.m3u8
+# QVC UK Ⓢ | UK | http404/http404/http404
+https://qvcuk-live.akamaized.net/hls/live/2097112/qvc/3/3.m3u8
+# RCG 3 Saltillo | Mexico | http404/http404/http404
+http://wowzacontrol.com:1936/stream56/stream56/playlist.m3u8
+# RDE Tv | Italy | http404/http404/http404
+https://rst2.saiuzwebnetwork.it:8081/rdetrieste/index.m3u8
+# RIK 1 Ⓢ | Cyprus | fail/fail/refused
+http://213.7.216.229:8888/udp/239.23.0.1:1234
+# RIK 2 Ⓢ | Cyprus | fail/fail/refused
+http://213.7.216.229:8888/udp/239.23.0.2:1234
+# RIK HD | Cyprus | fail/fail/refused
+http://213.7.216.229:8888/udp/239.23.0.5:1234
+# RSI La 1 | Switzerland | fail/fail/refused
+http://190.2.155.162/RSI1/index.m3u8
+# RSI La 2 | Switzerland | fail/fail/refused
+http://190.2.155.162/RSI2/index.m3u8
+# RTC Quarta Rete | Italy | http404/http404/http404
+https://msh0232.stream.seeweb.it/live/stream00.sdp/playlist.m3u8
+# RTI Calabria | Italy | fail/fail/refused
+https://stream.ets-sistemi.it:8081/rticalabria/index.m3u8
+# RTL | Croatia | fail/fail/dns
+https://d1cs5tlhj75jxe.cloudfront.net/rtl/playlist.m3u8
+# RTL 2 | Croatia | fail/fail/dns
+https://d1um9c09e0t5ag.cloudfront.net/rtl2/playlist.m3u8
+# RTL Kockica | Croatia | fail/fail/dns
+https://d1rzyyum8t0q1e.cloudfront.net/rtl-kockica/playlist.m3u8
+# RTP2 Ⓖ | Portugal | http404/http404/http404
+https://streaming-live.rtp.pt/liverepeater/rtp2HD.smil/playlist.m3u8
+# RTV ZE Ⓢ | Bosnia and Herzegovina | http404/http404/http404
+https://stream.rtvze.ba/live/123/123.m3u8
+# Radio 3M InBlu | Italy | http404/http404/http404
+https://stream.mariatvcdn.com/telemistrettaradio/900bfcc0f9012ea272584fd5ff5281b8.sdp/playlist.m3u8
+# Radio Iglesias Visual Radio | Italy | http404/http404/http404
+https://59d7d6f47d7fc.streamlock.net/visualradio/visualradio/playlist.m3u8
+# Radio Italia Cina Tv | Italy | http404/http404/http404
+https://585b674743bbb.streamlock.net/9054/9054/playlist.m3u8
+# Radio RAM (1080p) | Poland | http404/http404/http404
+https://1888165924.rsc.cdn77.org/live/RadioRAM/playlist.m3u8
+# Radio Roma | Italy | http404/http404/http404
+https://585b674743bbb.streamlock.net/9044/9044/playlist.m3u8
+# Radio Roma Television | Italy | http404/http404/http404
+https://5926fc9c7c5b2.streamlock.net/rtfeunawfu/rtfeunawfu/playlist.m3u8
+# Red TV | Serbia | fail/fail/dns
+https://edge8.pink.rs/redtv/index.m3u8
+# Rei Tv | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/reitv/reitv/playlist.m3u8
+# Remonty TV (1080p) | Poland | http404/http404/http404
+https://prx-y5cf8.4vod.tv/playout/repl-abr67/index.m3u8
+# Rete Veneta | Italy | http404/http404/http404
+http://wms.shared.streamshow.it/reteveneta/reteveneta/playlist.m3u8
+# Reuters TV | USA | fail/fail/dns
+https://reuters-reutersnow-1-eu.rakuten.wurl.tv/playlist.m3u8
+# Risate all'italiana | VOD Italy | fail/fail/dns
+https://minerva-risateallitaliana-1-it.samsung.wurl.tv/playlist.m3u8
+# Rock TV | North Macedonia | http404/http404/http404
+https://stream.nasatv.com.mk/rocktv/hls/rocktv_live.m3u8
+# Romance – Rakuten TV | VOD Italy | http404/http404/http404
+https://3e0f2491d8634a58967529df3f424c0d.mediatailor.eu-west-1.amazonaws.com/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6193/master.m3u8
+# Rustavi 2 | Georgia | http404/http404/http404
+http://nue01-edge01.itdc.ge/rustavi2hqnew/mpegts
+# Ryongnamsan TV | North Korea | fail/fail/dns
+https://kctv.koryofront.org/stream/ryongnamsan/index.m3u8
+# SBC (1080p) | General | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/1.m3u8
+# SCHLAGER DELUXE | Germany | http404/http404/http404
+https://sdn-global-live-streaming-packager-cache.3qsdn.com/26658/26658_264_live.m3u8
+# SIC | Portugal | http404/http404/http404
+https://production-fast-sic.content.okast.tv/fa2e8c4385712f9aa54bbe52b1bd9b6b/channels/d9070446-8448-455e-8075-773b1ba12562/fc831b20-f252-4e7d-8cc5-2d05f4d43c1c/media_.m3u8
+# SL 48 Tv | Italy | fail/fail/refused
+http://media.velcom.it:1935/sl48/sl48/playlist.m3u8
+# ST Europe Channel | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/steuropetv/steuropetv/playlist.m3u8
+# Sama Dubai | United Arab Emirates | fail/fail/dns
+https://dmieigthvll.cdn.mgmlcdn.com/samadubaiht/smil:samadubai.stream.smil/playlist.m3u8
+# Sardegna 1 | Italy | fail/fail/dns
+https://7e1cc2454f2242afabe05cc0a2f483cd.msvdn.net/live/S30721796/ZS3Xu8mn5f0J/playlist.m3u8
+# Sesta Rete | Italy | http404/http404/http404
+https://stream10.xdevel.com/video0s977089-1792/stream/playlist.m3u8
+# Shorts Ⓖ | VOD Italy | fail/http302/dns
+https://cdn-ue1-prod.tsv2.amagi.tv/linear/amg00784-shortsinternati-shortstv-fast-italy-samsungit/playlist.m3u8
+# Sicilia Tv | Italy | http404/http404/http404
+https://stream9.xdevel.com/video0s976441-1226/stream/playlist.m3u8
+# Silverbird News 24 | Nigeria | http404/http404/http404
+https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_029/Stream/playlist.m3u8
+# Sky News Now (AU) | News | http404/http404/http404
+https://i.mjh.nz/sky-news-now.m3u8
+# Sofy.tv | VOD Italy | fail/fail/dns
+https://sofytv-samsungit.amagi.tv/playlist.m3u8
+# Sportska televizija Ⓖ | Croatia | fail/fail/refused
+https://stream.agatin.hr:3087/live/sptvlive.m3u8
+# Star TV | Mongolia | http404/http404/http404
+https://cdn4.skygo.mn/live/disk1/Star/HLSv3-FTA/Star.m3u8
+# Stories – Rakuten TV | VOD Italy | fail/fail/dns
+https://rakuten-spotlight-6-eu.rakuten.wurl.tv/playlist.m3u8
+# Stryk TV | USA | fail/fail/dns
+https://FFFFFFF110156200.tvustream.com/ryfy.m3u8
+# SuperTV | Bosnia and Herzegovina | http404/http404/http404
+https://live.probaj.net/live/mirtv/index.m3u8
+# SuperToons TV | VOD Italy | fail/fail/dns
+https://kedoo-supertoonstv-4-it.samsung.wurl.tv/playlist.m3u8
+# Suryoyo Sat | Sweden | fail/fail/dns
+https://player-api.new.livestream.com/accounts/10187302/events/6785118/broadcasts/237816618.secure.m3u8
+# Synergy TV | Trinidad | http404/http404/http404
+https://sktv-forwarders.7m.pl/get.php?x=Synergy_TV
+# TOKYO MX チャンネル | 日本 / Japan | http504/http302/http504
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-tokyomx-cmaf-rakutenjp/playlist.m3u8
+# TRG Media | Italy | http404/http404/http404
+https://www.trgmedia.it/hls/livestreamHD.m3u8
+# TRT Belgesel | Turkey | http503/http503/http503
+https://tv-trtbelgesel-dai.medya.trt.com.tr/master.m3u8
+# TTT | Trinidad | http404/http404/http404
+https://sktv-forwarders.7m.pl/get.php?x=TTT
+# TV 100 | Greece | fail/fail/dns
+https://panel.gwebstream.eu:19360/tv100skg/tv100skg.m3u8
+# TV Jūrmala | Latvia | fail/fail/refused
+https://air.star.lv/TV_Jurmala_multistream/index.m3u8
+# TV Pirveli | Georgia | http404/http404/http404
+http://nue01-edge01.itdc.ge/pirvelitv/mpegts
+# TV7+ | Ukraine | http404/http404/http404
+https://tv7plus.com/hls/tv7_site.m3u8
+# TVB Finance (Sports & Information Channel) | Hong Kong | fail/fail/dns
+https://tvp22.sky4k.top/index2.php
+# TVB News Channel | Hong Kong | fail/fail/dns
+https://tvp22.sky4k.top/index1.php
+# Taiwan+ | News | fail/fail/dns
+https://ythls.armelin.one/channel/UC7c6rvyAZLpKGk8ttVnpnLA.m3u8
+# Tci | Italy | fail/fail/dns
+https://tbn-jw.cdn.vustreams.com/live/tci/live.isml/2b7d53c5-b504-4d26-b25f-a70deb8d0faf.m3u8
+# Tele A | Italy | fail/fail/dns
+https://lostream.it/hls/telea/video.m3u8
+# Tele Lacco Ameno | Italy | http404/http404/http404
+https://rst2.saiuzwebnetwork.it:8081/laccoamenotv/tracks-v1a1/mono.m3u8
+# Tele Liberta' HD | Italy | fail/fail/dns
+https://streaming.liberta.it/hls/liberta.m3u8
+# Tele Occidente | Italy | http404/http404/http404
+https://stream9.xdevel.com/video0s976532-1292/stream/playlist.m3u8
+# Tele Oltre | Italy | fail/fail/dns
+http://1se1.troydesign.eu/np_teleoltre/_definst_/channel1_np_teleoltre/playlist.m3u8?ext=.m3u8
+# Tele Pavia | Italy | http404/http404/http404
+http://wms.shared.streamshow.it:1935/telepavia/telepavia/live.m3u8
+# Tele Pegaso | Italy | http404/http404/http404
+https://flash2.xdevel.com/telepegasocanale812/telepegasocanale812/playlist.m3u8
+# Tele Pordenone | Italy | http404/fail/tls
+https://video.wifi4all.it/telepn/telepn.m3u8
+# Tele Quattro Trieste | Italy | http404/http404/http404
+http://wms.shared.streamshow.it/telequattro/telequattro/playlist.m3u8
+# Tele Radio Orte | Italy | http404/http404/http404
+https://flash2.xdevel.com/ortetv/ortetv/index.m3u8
+# Tele Radio Sciacca | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net/teleradiosciaccatv/teleradiosciaccatv/playlist.m3u8
+# Tele Sirio | Italy | http404/http404/http404
+https://www.telesirio.it/live/stream.m3u8
+# Tele Stabia / Gigli TV | Italy | http404/http404/http404
+https://stream3.aswifi.it/giglitv/live/index.m3u8
+# Tele Sud Puglia | Italy | http404/http404/http404
+https://64b16f23efbee.streamlock.net/telesud/telesud/playlist.m3u8
+# Tele Tutto | Italy | http404/http404/http404
+https://600f07e114306.streamlock.net/TT_TELETUTTO/smil:TT.smil/playlist.m3u8
+# Tele Tutto 2 | Italy | http404/http404/http404
+https://600f07e114306.streamlock.net/TT2_TELETUTTO/livestream/playlist.m3u8
+# Tele Tutto 24 | Italy | http404/http404/http404
+https://600f07e114306.streamlock.net/TT24_TELETUTTO/livestream/playlist.m3u8
+# Tele Venezia | Italy | http404/http404/http404
+https://59d7d6f47d7fc.streamlock.net/televenezia/televenezia/playlist.m3u8
+# Tele Video Agrigento (T.V.A.) | Italy | http404/http404/http404
+https://59d7d6f47d7fc.streamlock.net/tva/tva/playlist.m3u8
+# TeleAmbiente | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/teleambiente2024/teleambiente2024/playlist.m3u8
+# TeleCostaSmeralda | Italy | fail/fail/dns
+https://7e1cc2454f2242afabe05cc0a2f483cd.msvdn.net/tcs_live/tcs/tcs/playlist.m3u8
+# TeleRegione Live | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/galluralive/galluralive/playlist.m3u8
+# TeleRent 7Gold | Italy | http404/http404/http404
+https://router.xdevel.com/video0s86-21/stream/playlist.m3u8
+# Telecampione | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/telecampione/telecampione/playlist.m3u8
+# Telejato | Italy | http404/fail/tls
+https://telejato.liberotratto.com/hls/stream.m3u8
+# Telereporter | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/telereporter/telereporter/playlist.m3u8
+# Telesud Trapani | Italy | timeout/http404/http404
+https://64b16f23efbee.streamlock.net/telesudtrapani/telesudtrapani/playlist.m3u8
+# Telesur | Venezuela | http404/http404/http404
+https://raw.githubusercontent.com/BellezaEmporium/IPTV_Exception/master/channels/ve/telesur.m3u8
+# Telesveva | Italy | fail/fail/dns
+https://dc3.telesveva.com:4433/cmaf/livetv/index.mpd
+# Teletubbies | VOD Italy | fail/fail/dns
+https://dhx-teletubbies-2-it.samsung.wurl.tv/playlist.m3u8
+# Telewizja Relax (1080p) | Poland | http404/http404/http404
+https://srv1.streamingo.pl/memfs/be50f17e-6579-4bdf-86b1-31207aec85b8.m3u8
+# The Boat Show | VOD Italy | http404/http404/http404
+https://d46c0ebf9ef94053848fdd7b1f2f6b90.mediatailor.eu-central-1.amazonaws.com/v1/master/81bfcafb76f9c947b24574657a9ce7fe14ad75c0/live-prod/4bdea6cd-80c1-11eb-908d-533d39655269/0/master.m3u8
+# The Guardian | News | fail/fail/dns
+https://rakuten-guardian-1-ie.samsung.wurl.tv/playlist.m3u8
+# The Shopping Channel | Israel | fail/fail/dns
+https://shoppingil-rewriter.vidnt.com/index.m3u8
+# Thikrayat TV (1080p) | Classic | http503/http503/http503
+https://m3u8-byte.alwaysdata.net/live/3.m3u8
+# Thriller – Rakuten TV | VOD Italy | fail/fail/dns
+https://rakuten-thriller-6-eu.rakuten.wurl.tv/playlist.m3u8
+# Ticker News | News | fail/http302/dns
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01486-tickernews-tickernewsweb-ono/playlist.m3u8
+# Together TV Ⓢ | UK | http404/http404/http404
+http://92.114.85.72:8000/play/a0j8
+# Top Movies Polska (1080p) | Poland | http404/http404/http404
+https://top-movies-rakuten-tv-pl.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6059/master.m3u8
+# Trinity TV | Trinidad | http404/http404/http404
+https://sktv-forwarders.7m.pl/get.php?x=Trinity_TV
+# Turkmeneli TV | Iraq | http500/http500/http500
+https://137840.global.ssl.fastly.net/edge/live_6b7c6e205afb11ebb010f5a331abaf98/playlist.m3u8
+# Tuscia Sabina 2000Tv | Italy | timeout/fail/http404
+http://ts2000tv.streaming.nextware.it:8081/ts2000tv/ts2000tv/chunks.m3u8
+# Tv 12 | Italy | http404/http404/http404
+https://59d7d6f47d7fc.streamlock.net/tv12/tv12/playlist.m3u8
+# Tv Campi Flegrei | Italy | fail/fail/refused
+https://tv.radiosaiuz.com:3836/live/campiflegreilive.m3u8
+# Tv Uno | Italy | fail/http404/http404
+http://ftp.tiscali.it/francescovernata/TVUNO/monoscopioTvUNOint-1.wmv
+# Tv Yes | Italy | http404/http404/http404
+https://stream1.aswifi.it/radioyes/live/index.m3u8
+# Tvm Palermo | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net/tvmpa/tvmpa/playlist.m3u8
+# Umbria+ TRT | Italy | fail/fail/dns
+https://diretta.teleterni.it:8080//show/show.m3u8
+# Uno Tv | Italy | http404/http404/http404
+https://stream1.aswifi.it/unotv/live/index.m3u8
+# VB33 | Italy | http404/http404/http404
+https://live.ipstream.it/vb33/vb33.stream/playlist.m3u8
+# Video Nola | Italy | http404/http404/http404
+https://videonola.aswifi.it/videonolaabr/live.m3u8
+# Video Star Tv Sicilia | Italy | http404/http404/http404
+https://stream9.xdevel.com/video0s976556-1321/stream/playlist.m3u8
+# Video Touring Tv | Italy | fail/fail/dns
+https://streamingvideo.auranex.cloud/memfs/70baacad-47c6-41a6-aee0-86530c31e080.m3u8
+# Vidusdaugavas Televīzija | Latvia | http404/http404/http404
+https://straume.vdtv.lv/vdtv2/index.m3u8
+# Vuemme Tv | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net/Vuemme/Vuemme/playlist.m3u8
+# Västmanlands TV | Sweden | http404/http404/http404
+https://edg01-prd-se-dcs.solidtango.com/edge/lo9yf4l5/playlist.m3u8
+# WLTV | Italy | http404/http404/http404
+https://5db313b643fd8.streamlock.net/WLTV/WLTV/playlist.m3u8
+# WP | VOD Italy | fail/fail/dns
+https://minerva-wp-1-it.samsung.wurl.tv/playlist.m3u8
+# Webcom Tv | Italy | http404/fail/tls
+https://www.webcomiptv.it/mistserver/passionelotto/index.m3u8
+# Xəzər Xəbər | Azerbaijan | http410/http410/http410
+https://www.xezerxeber.az/stream/index.m3u8
+# Yamato Animation | VOD Italy | fail/fail/dns
+https://yamatovideo-yamatoanimation-1-it.samsung.wurl.tv/playlist.m3u8
+# Yvii Tv | Italy | http404/fail/tls
+https://stream.wired-shop.com/hls/yviitv.m3u8
+# Zerouno Tv Music | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/zerounotvmusic/zerounotvmusic/playlist.m3u8
+# Zerouno Tv News | Italy | http404/http404/http404
+https://5f22d76e220e1.streamlock.net/01news/01news/playlist.m3u8
+# euronews | Spain | http404/http404/http404
+https://euronews-live-spa-es.fast.rakuten.tv/v1/master/0547f18649bd788bec7b67b746e47670f558b6b2/production-LiveChannel-6571/bitok/eyJzdGlkIjoiMDA0YjY0NTMtYjY2MC00ZTZkLTlkNzEtMTk3YTM3ZDZhZWIxIiwibWt0IjoiZXMiLCJjaCI6NjU3MSwicHRmIjoxfQ==/26034/euronews-es.m3u8
+# gayelle | Trinidad | http404/http404/http404
+https://sktv-forwarders.7m.pl/get.php?x=gayelle
+# Öppna Kanalen Skövde | Sweden | http404/http404/http404
+https://edg01-prd-de-ixn.solidtango.com/edge/_c6697zkv_/c6697zkv/manifest.m3u8
+# è Tv Marche | Italy | http404/http404/http404
+https://live.ipstream.it/etvmarche/etvmarche.stream/playlist.m3u8
+# è Tv Rete7 | Italy | http404/http404/http404
+https://live.ipstream.it/etv/etv.stream/playlist.m3u8
+# è Tv Umbria | Italy | http404/http404/http404
+https://live.ipstream.it/etvumbria/etvumbria.stream/playlist.m3u8
+# Башкортостан 24 | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/ufa/bashkortostan24-hd/index.m3u8
+# Волгоград 24 Ⓢ | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/volgograd/russia1-hd/index.m3u8
+# ГІТ | Ukraine | http502/fail/tls
+https://stream.uagit.tv/gittv.m3u8
+# Запад 24 | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/kaliningrad/russia1-hd/index.m3u8
+# Луганск 24 | Russia | fail/fail/dns
+https://tv.gtrklnr.ru/hls/Lugansk24.m3u8
+# Небеса ТВ7 Ⓢ | Russia | http404/http404/http404
+https://vod.tv7.fi/tv7-ru/tv7-ru.smil/playlist.m3u8
+# Орбис | North Macedonia | http404/http404/http404
+http://tvorbis.hugo.mk:1935/live/orbis/index.m3u8
+# Первый канал | Russia | http404/fail/tls
+https://edge1.1internet.tv/dash-live2/streams/1tv-dvr/1tvdash.mpd
+# Россия-24 (1080p) | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/0/russia24-hd/1080p.m3u8
+# Россия-24 (720p) | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/0/russia24-hd/720p.m3u8
+# Самара 24 | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/samara/samara24-hd/index.m3u8
+# Сибирь 24 | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/novosibirsk/russia1-hd/index.m3u8
+# Спас Ⓢ | Russia | fail/fail/tls
+https://spas.mediacdn.ru/cdn/spas/playlist.m3u8
+# Суспільне Луцьк | Ukraine | http404/http404/http404
+http://193.107.168.98:7006/play/508/index.m3u8
+# ТВ НОВА 12 | North Macedonia | fail/fail/refused
+http://151.236.247.171:8080/nova/index.m3u8
+# Урал 24 | Russia | fail/fail/dns
+https://vgtrkregion-reg.cdnvideo.ru/vgtrk/chelyabinsk/ural24-hd/index.m3u8
+# 民視無線台 | Taiwan | fail/fail/dns
+http://seb.sason.top/ptv/ftv.php?id=ms
