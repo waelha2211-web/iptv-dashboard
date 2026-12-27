@@ -7,26 +7,67 @@ let favorites = [];
 let currentChannel = null;
 let hls = null;
 let browserOnly = false;
+let channelMeta = {};
+let currentCountry = 'all';
+let libraryItems = [];
+let libraryType = 'all';
 
 /* ===== Constants ===== */
 const PLAYLIST_LOCAL = 'playlists/merged.m3u';
 const PLAYLIST_FALLBACK = 'https://iptv-org.github.io/iptv/languages/ara.m3u';
 const FAV_KEY = 'iptv_favorites_v1';
 const MERGED_PLAYLIST_URL = 'https://iptv.kharbashat.cv/playlists/merged.m3u';
+const CHANNEL_META_URL = 'playlists/channel-meta.json';
+const LIBRARY_URL = 'library.json';
 
 /* ===== Categories ===== */
 const CATEGORIES = [
   { id: 'all', label: 'الكل', keywords: [] },
-  { id: 'sports', label: 'رياضة', keywords: ['sport', 'رياض', 'bein', 'ssc', 'mbc action', 'ad sports', 'dubai sports', 'abu dhabi sports', 'kooora'] },
-  { id: 'news', label: 'أخبار', keywords: ['news', 'أخبار', 'اخبار', 'cnn', 'bbc', 'sky news', 'al arabiya', 'aljazeera', 'العربية', 'الجزيرة', 'سكاي', 'extra news', 'العالم'] },
-  { id: 'movies', label: 'أفلام', keywords: ['movie', 'film', 'cinema', 'أفلام', 'افلام', 'mbc2', 'mbc max', 'fox movies', 'osn movies', 'rotana cinema', 'روتانا سينما'] },
-  { id: 'kids', label: 'أطفال', keywords: ['kid', 'kids', 'cartoon', 'child', 'أطفال', 'اطفال', 'كرتون', 'mbc3', 'spacetoon', 'majid', 'براعم', 'طيور الجنة'] },
-  { id: 'music', label: 'موسيقى', keywords: ['music', 'موسيق', 'راديو', 'radio', 'mtv', 'rotana', 'روتانا', 'mazzika', 'مزيكا', 'اغاني', 'أغاني'] },
-  { id: 'series', label: 'مسلسلات', keywords: ['series', 'مسلسل', 'drama', 'دراما', 'mbc drama', 'osn series'] },
-  { id: 'religious', label: 'ديني', keywords: ['quran', 'قرآن', 'قران', 'islam', 'إسلام', 'islamic', 'ديني', 'saudi quran', 'quran tv', 'إذاعة القرآن', 'sunna', 'سنة'] },
-  { id: 'documentary', label: 'وثائقي', keywords: ['documentary', 'doc', 'nat geo', 'national geographic', 'discovery', 'history', 'وثائقي'] },
+  { id: 'arabic', label: 'عربي', keywords: [] },
+  { id: 'sports', label: 'رياضة', keywords: ['sport', 'رياض', 'bein', 'ssc', 'mbc action', 'ad sports', 'dubai sports', 'abu dhabi sports', 'kooora', 'football', 'soccer', 'racing', 'golf', 'tennis', 'olympic'] },
+  { id: 'news', label: 'أخبار', keywords: ['news', 'أخبار', 'اخبار', 'cnn', 'bbc', 'sky news', 'al arabiya', 'aljazeera', 'العربية', 'الجزيرة', 'سكاي', 'extra news', 'العالم', 'euronews', 'headlines'] },
+  { id: 'movies', label: 'أفلام', keywords: ['movie', 'film', 'cinema', 'أفلام', 'افلام', 'mbc2', 'mbc max', 'fox movies', 'osn movies', 'rotana cinema', 'روتانا سينما', 'سينما'] },
+  { id: 'kids', label: 'أطفال', keywords: ['kid', 'kids', 'cartoon', 'child', 'أطفال', 'اطفال', 'كرتون', 'mbc3', 'spacetoon', 'majid', 'براعم', 'طيور الجنة', 'junior'] },
+  { id: 'music', label: 'موسيقى', keywords: ['music', 'موسيق', 'راديو', 'radio', 'mtv', 'rotana', 'روتانا', 'mazzika', 'مزيكا', 'اغاني', 'أغاني', 'vevo'] },
+  { id: 'series', label: 'مسلسلات', keywords: ['series', 'مسلسل', 'drama', 'دراما', 'mbc drama', 'osn series', 'telenovela'] },
+  { id: 'religious', label: 'ديني', keywords: ['quran', 'قرآن', 'قران', 'islam', 'إسلام', 'islamic', 'ديني', 'saudi quran', 'quran tv', 'إذاعة القرآن', 'sunna', 'سنة', 'church', 'gospel'] },
+  { id: 'documentary', label: 'وثائقي', keywords: ['documentary', 'nat geo', 'national geographic', 'discovery', 'history', 'وثائقي', 'science', 'nature', 'wild', 'planet'] },
+  { id: 'entertainment', label: 'ترفيه', keywords: ['entertainment', 'comedy', 'كوميد', 'family', 'lifestyle', 'travel', 'fashion'] },
+  { id: 'culture', label: 'ثقافة', keywords: ['culture', 'ثقاف', 'arts', 'theatre', 'theater', 'opera', 'heritage', 'تراث'] },
+  { id: 'business', label: 'أعمال', keywords: ['business', 'finance', 'economy', 'أعمال', 'اقتصاد'] },
+  { id: 'education', label: 'تعليم', keywords: ['education', 'تعليم', 'school', 'learning', 'university', 'academy'] },
+  { id: 'cooking', label: 'طبخ', keywords: ['cooking', 'kitchen', 'food', 'chef', 'طبخ', 'مطبخ'] },
   { id: 'general', label: 'عام', keywords: ['general', 'عام', 'mbc1', 'mbc4', 'mbc5', 'dubai', 'abu dhabi', 'saudi', 'sbc', 'الوطنية', 'dmc', 'cbc'] }
 ];
+
+// تصنيفات iptv-org (channel-meta.json) تُترجم لتصنيفات اللوحة
+const META_CATEGORY_MAP = {
+  sports: 'sports', news: 'news', movies: 'movies', kids: 'kids',
+  animation: 'kids', music: 'music', series: 'series',
+  religious: 'religious', documentary: 'documentary', science: 'documentary',
+  entertainment: 'entertainment', comedy: 'entertainment', family: 'entertainment',
+  lifestyle: 'entertainment', travel: 'entertainment', outdoor: 'entertainment',
+  auto: 'entertainment', interactive: 'entertainment',
+  culture: 'culture', classic: 'culture',
+  business: 'business', shop: 'business',
+  education: 'education', cooking: 'cooking',
+  legislative: 'news', weather: 'news', relax: 'music'
+};
+
+// group-title قيمها إما تصنيف أو اسم بلد؛ البلد لا يصنّف النوع
+const GROUP_CATEGORY_MAP = {
+  news: 'news', 'news (es)': 'news', 'news (ar)': 'news', weather: 'news',
+  sports: 'sports', movies: 'movies', 'vod movies (en)': 'movies', classic: 'movies',
+  series: 'series', kids: 'kids', animation: 'kids',
+  music: 'music', 'music (en)': 'music', religious: 'religious',
+  documentary: 'documentary', 'documentaries (en)': 'documentary',
+  'documentaries (ar)': 'documentary', entertainment: 'entertainment',
+  comedy: 'entertainment', family: 'entertainment', lifestyle: 'entertainment',
+  culture: 'culture', business: 'business', education: 'education',
+  cooking: 'cooking'
+};
+
+const ARAB_COUNTRIES = new Set(['ae','qa','sa','eg','iq','lb','sy','jo','kw','om','bh','ps','ye','ly','tn','dz','ma','sd','mr','dj','so','km']);
 
 
 /* ===== Arabic-aware search ===== */
@@ -89,7 +130,7 @@ function normalizeText(value) {
 function channelMatches(channel, rawQuery) {
   const query = normalizeText(rawQuery);
   if (!query) return true;
-  const haystack = normalizeText(`${channel.name || ''} ${channel.group || ''}`);
+  const haystack = normalizeText(`${channel.name || ''} ${channel.group || ''} ${countryLabel(channelCountry(channel))}`);
   if (haystack.includes(query)) return true;
   for (const [aliases, targets] of SEARCH_ALIASES) {
     const hit = aliases.some(alias => {
@@ -260,26 +301,67 @@ function parseM3U(text) {
 }
 
 /* ===== Category Detection ===== */
+function channelMetaEntry(channel) {
+  const id = String(channel.tvgId || '').toLowerCase().split('@')[0];
+  return id ? channelMeta[id] : null;
+}
+
+function channelCountry(channel) {
+  const meta = channelMetaEntry(channel);
+  if (meta && meta[0]) return String(meta[0]).toLowerCase();
+  const m = String(channel.tvgId || '').toLowerCase().match(/\.([a-z]{2})(?:@|$)/);
+  return m ? m[1] : '';
+}
+
+const countryNamesAr = (() => {
+  try { return new Intl.DisplayNames(['ar'], { type: 'region' }); }
+  catch { return null; }
+})();
+
+function countryLabel(code) {
+  if (!code) return '';
+  let name = code.toUpperCase();
+  try { name = countryNamesAr ? countryNamesAr.of(code.toUpperCase()) : name; } catch { /* رمز غير معروف */ }
+  const flag = code.length === 2
+    ? String.fromCodePoint(...[...code.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65))
+    : '';
+  return `${flag} ${name}`.trim();
+}
+
+function channelQuality(channel) {
+  const name = String(channel.name || '');
+  const m = name.match(/\b(2160p|1080p|720p|576p|540p|480p|360p|4k|uhd|fhd|hd|sd)\b/i);
+  if (m) return m[1].toUpperCase().replace('P', 'p');
+  const suffix = String(channel.tvgId || '').split('@')[1];
+  if (suffix && /^(sd|hd|fhd|uhd|4k)$/i.test(suffix.trim())) return suffix.trim().toUpperCase();
+  return '';
+}
+
 function detectCategory(channel) {
+  // 1) تصنيف iptv-org الرسمي للقناة إن وُجد وغير «عام»
+  const meta = channelMetaEntry(channel);
+  if (meta && Array.isArray(meta[1])) {
+    for (const cat of meta[1]) {
+      if (META_CATEGORY_MAP[cat]) return META_CATEGORY_MAP[cat];
+    }
+  }
+  // 2) group-title إن كان تصنيفاً لا اسم بلد
   const group = (channel.group || '').toLowerCase();
+  for (const part of group.split(';').map(x => x.trim())) {
+    if (GROUP_CATEGORY_MAP[part]) return GROUP_CATEGORY_MAP[part];
+  }
+  // 3) كلمات الاسم
   const name = (channel.name || '').toLowerCase();
   const text = group + ' ' + name;
-
-  if (group.includes('sport') || group.includes('رياض')) return 'sports';
-  if (group.includes('news') || group.includes('أخبار') || group.includes('اخبار')) return 'news';
-  if (group.includes('movie') || group.includes('film') || group.includes('أفلام') || group.includes('افلام')) return 'movies';
-  if (group.includes('kid') || group.includes('child') || group.includes('أطفال') || group.includes('اطفال')) return 'kids';
-  if (group.includes('music') || group.includes('موسيق')) return 'music';
-  if (group.includes('relig') || group.includes('islam') || group.includes('quran') || group.includes('دين')) return 'religious';
-  if (group.includes('document') || group.includes('وثائق')) return 'documentary';
-  if (group.includes('series') || group.includes('drama') || group.includes('مسلسل') || group.includes('درام')) return 'series';
-
   for (const cat of CATEGORIES) {
-    if (cat.id === 'all' || cat.id === 'general') continue;
+    if (['all', 'arabic', 'general'].includes(cat.id)) continue;
     for (const kw of cat.keywords) {
       if (text.includes(kw)) return cat.id;
     }
   }
+  // 4) قناة عربية البلد بلا نوع معروف تدخل «عربي» لا «عام»
+  if (ARAB_COUNTRIES.has(channelCountry(channel))) return 'arabic';
+  if (group.startsWith('vod')) return 'entertainment';
   return 'general';
 }
 
@@ -336,6 +418,7 @@ function applyFilters() {
   filteredChannels = allChannels.filter(ch => {
     if (currentCategory !== 'all' && ch.category !== currentCategory) return false;
     if (browserOnly && !isBrowserPlayable(ch)) return false;
+    if (currentCountry !== 'all' && channelCountry(ch) !== currentCountry) return false;
     if (search && !channelMatches(ch, search)) return false;
     return true;
   });
@@ -372,11 +455,22 @@ function renderChannels() {
       li.classList.add('playing');
     }
     const initial = logoInitial(ch.name);
+    const isFav = favorites.includes(ch.url);
+    const country = channelCountry(ch);
+    const quality = channelQuality(ch);
     li.innerHTML = `
+      <button class="fav-star${isFav ? ' active' : ''}" type="button" title="${isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}" aria-label="${isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}">${isFav ? '⭐' : '☆'}</button>
       <span class="ch-logo" data-initial="${escapeAttr(initial)}">${ch.logo ? `<img src="${escapeAttr(ch.logo)}" alt="" loading="lazy" onerror="this.parentElement.textContent=this.parentElement.dataset.initial">` : escapeHtml(initial)}</span>
-      <span class="ch-name">${escapeHtml(ch.name)}</span>
+      <span class="ch-main">
+        <span class="ch-name">${escapeHtml(ch.name)}</span>
+        ${(country || quality) ? `<span class="ch-meta">${country ? `<span class="meta-chip">${escapeHtml(countryLabel(country))}</span>` : ''}${quality ? `<span class="meta-chip quality">${escapeHtml(quality)}</span>` : ''}</span>` : ''}
+      </span>
       ${isHttpChannel(ch) ? '<span class="http-badge" title="رابط غير مشفّر http — يحجب المتصفح تشغيله، شغّله من برنامج IPTV">http</span>' : ''}
     `;
+    li.querySelector('.fav-star').onclick = (e) => {
+      e.stopPropagation();
+      toggleFavoriteChannel(ch);
+    };
     li.onclick = () => playChannel(ch);
     frag.appendChild(li);
   });
@@ -407,6 +501,7 @@ function hidePlayerMsg() {
 }
 
 function playChannel(channel) {
+  stopLibraryFrame();
   const video = document.getElementById('video');
   const nowPlaying = document.getElementById('nowPlaying');
 
@@ -486,17 +581,24 @@ function updateFavBtn() {
   btn.classList.toggle('active', isFav);
 }
 
-function toggleFavorite() {
-  if (!currentChannel) return;
-  const idx = favorites.indexOf(currentChannel.url);
+function toggleFavoriteChannel(channel) {
+  if (!channel) return;
+  const idx = favorites.indexOf(channel.url);
   if (idx >= 0) {
     favorites.splice(idx, 1);
+    showToast('أُزيلت من المفضلة');
   } else {
-    favorites.push(currentChannel.url);
+    favorites.push(channel.url);
+    showToast('⭐ أُضيفت للمفضلة');
   }
   localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
   updateFavBtn();
   renderFavorites();
+  renderChannels();
+}
+
+function toggleFavorite() {
+  toggleFavoriteChannel(currentChannel);
 }
 
 function renderFavorites() {
@@ -516,6 +618,135 @@ function renderFavorites() {
     li.onclick = () => playChannel(ch);
     list.appendChild(li);
   });
+}
+
+
+/* ===== Country filter ===== */
+function renderCountryFilter() {
+  const select = document.getElementById('countryFilter');
+  if (!select) return;
+  const counts = {};
+  allChannels.forEach(ch => {
+    const code = channelCountry(ch);
+    if (code) counts[code] = (counts[code] || 0) + 1;
+  });
+  const codes = Object.keys(counts).sort((a, b) =>
+    countryLabel(a).localeCompare(countryLabel(b), 'ar'));
+  select.innerHTML = `<option value="all">🌍 كل البلدان (${allChannels.length})</option>` +
+    codes.map(code =>
+      `<option value="${code}"${code === currentCountry ? ' selected' : ''}>${escapeHtml(countryLabel(code))} (${counts[code]})</option>`
+    ).join('');
+}
+
+/* ===== Library (movies & series, legal sources only) ===== */
+// الكتالوج في library.json: كل عنوان بمصدره وترخيصه. التشغيل تضمين
+// رسمي (يوتيوب) أو ملف مباشر من Internet Archive، بلا قوائم مقرصنة.
+const LIBRARY_TYPES = [
+  { id: 'all', label: 'الكل' },
+  { id: 'movie', label: 'أفلام' },
+  { id: 'series', label: 'مسلسلات' },
+  { id: 'documentary', label: 'وثائقي' }
+];
+
+function libraryTypeLabel(type) {
+  const found = LIBRARY_TYPES.find(t => t.id === type);
+  return found ? found.label : type;
+}
+
+async function loadLibrary() {
+  try {
+    const res = await fetch(LIBRARY_URL, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data) ? data : (data.items || []);
+  } catch {
+    return [];
+  }
+}
+
+function renderLibrary() {
+  const grid = document.getElementById('libraryGrid');
+  const filters = document.getElementById('libraryFilters');
+  if (!grid || !filters) return;
+
+  filters.innerHTML = '';
+  LIBRARY_TYPES.forEach(t => {
+    const count = t.id === 'all'
+      ? libraryItems.length
+      : libraryItems.filter(i => i.type === t.id).length;
+    if (t.id !== 'all' && count === 0) return;
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn' + (libraryType === t.id ? ' active' : '');
+    btn.textContent = `${t.label} (${count})`;
+    btn.onclick = () => { libraryType = t.id; renderLibrary(); };
+    filters.appendChild(btn);
+  });
+
+  const query = normalizeText((document.getElementById('librarySearch') || {}).value || '');
+  const items = libraryItems.filter(i =>
+    (libraryType === 'all' || i.type === libraryType) &&
+    (!query || normalizeText(`${i.title || ''} ${i.year || ''}`).includes(query)));
+
+  if (!items.length) {
+    grid.innerHTML = '<p class="empty">لا عناوين مطابقة بعد — المكتبة تُبنى من مصادر قانونية فقط (يوتيوب الرسمي وInternet Archive) وتُضاف عناوينها بعد فحص كل رابط.</p>';
+    return;
+  }
+
+  grid.innerHTML = '';
+  items.forEach(item => {
+    const card = document.createElement('article');
+    card.className = 'library-card';
+    card.innerHTML = `
+      ${item.poster ? `<img class="library-poster" src="${escapeAttr(item.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
+      <div class="library-body">
+        <h4>${escapeHtml(item.title || '')}${item.year ? ` <span class="library-year">(${escapeHtml(String(item.year))})</span>` : ''}</h4>
+        <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
+        ${item.description ? `<p class="library-desc">${escapeHtml(item.description)}</p>` : ''}
+        <button class="tool-btn library-play" type="button">▶️ تشغيل</button>
+      </div>`;
+    card.querySelector('.library-play').onclick = () => playLibraryItem(item);
+    grid.appendChild(card);
+  });
+}
+
+function playLibraryItem(item) {
+  const video = document.getElementById('video');
+  const frame = document.getElementById('libraryFrame');
+  const nowPlaying = document.getElementById('nowPlaying');
+  document.getElementById('channelName').textContent = item.title || '';
+  hidePlayerMsg();
+  nowPlaying.style.display = 'none';
+  if (hls) { hls.destroy(); hls = null; }
+  currentChannel = null;
+  updateFavBtn();
+
+  if (item.embed) {
+    // تضمين رسمي (يوتيوب): المشغّل الرسمي داخل إطار
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    video.hidden = true;
+    frame.src = item.embed;
+    frame.hidden = false;
+  } else if (item.url) {
+    frame.hidden = true;
+    frame.removeAttribute('src');
+    video.hidden = false;
+    video.src = item.url;
+    video.play().catch(() => {});
+  }
+  showView('channels');
+  document.querySelector('.player-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function stopLibraryFrame() {
+  const frame = document.getElementById('libraryFrame');
+  const video = document.getElementById('video');
+  if (frame && !frame.hidden) {
+    frame.hidden = true;
+    frame.removeAttribute('src');
+    video.hidden = false;
+  }
 }
 
 /* ===== Init ===== */
@@ -539,14 +770,21 @@ async function init() {
   favorites = loadFavorites();
 
   try {
+    try {
+      const metaRes = await fetch(CHANNEL_META_URL, { cache: 'no-store' });
+      if (metaRes.ok) channelMeta = await metaRes.json();
+    } catch { channelMeta = {}; }
     allChannels = cleanChannels(await loadPlaylist());
     allChannels.forEach(ch => ch.category = detectCategory(ch));
 
     renderStats();
     renderCategories();
+    renderCountryFilter();
     applyFilters();
     renderFavorites();
     updateFavBtn();
+    libraryItems = await loadLibrary();
+    renderLibrary();
   } catch (err) {
     console.error(err);
     document.getElementById('channelList').innerHTML =
@@ -556,6 +794,22 @@ async function init() {
 
 document.getElementById('search').addEventListener('input', applyFilters);
 document.getElementById('favBtn').addEventListener('click', toggleFavorite);
+const countryFilterEl = document.getElementById('countryFilter');
+if (countryFilterEl) countryFilterEl.addEventListener('change', (e) => {
+  currentCountry = e.target.value;
+  applyFilters();
+});
+function showView(view) {
+  const isLibrary = view === 'library';
+  document.getElementById('channelsMain').hidden = isLibrary;
+  document.getElementById('library').hidden = !isLibrary;
+  document.getElementById('viewChannelsBtn').classList.toggle('active', !isLibrary);
+  document.getElementById('viewLibraryBtn').classList.toggle('active', isLibrary);
+}
+document.getElementById('viewChannelsBtn').addEventListener('click', () => showView('channels'));
+document.getElementById('viewLibraryBtn').addEventListener('click', () => showView('library'));
+const librarySearchEl = document.getElementById('librarySearch');
+if (librarySearchEl) librarySearchEl.addEventListener('input', renderLibrary);
 document.getElementById('browserOnly').addEventListener('change', (e) => {
   browserOnly = e.target.checked;
   applyFilters();

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>لوحة IPTV — قنوات عربية مباشرة في المتصفح</title>
   <meta name="description" content="لوحة IPTV لتصفح القنوات العربية والبحث عنها بالعربية أو الإنجليزية وتشغيلها في المتصفح، مع المفضلة وتصدير القوائم M3U وقائمة مدمجة تتحدث يومياً.">
+  <meta name="author" content="Wael Hamzeh">
   <link rel="canonical" href="https://iptv.kharbashat.cv/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SY">
@@ -20,6 +21,10 @@
   <meta name="twitter:title" content="لوحة IPTV — قنوات عربية مباشرة في المتصفح">
   <meta name="twitter:description" content="لوحة IPTV لتصفح القنوات العربية والبحث عنها بالعربية أو الإنجليزية وتشغيلها في المتصفح، مع المفضلة وتصدير القوائم M3U وقائمة مدمجة تتحدث يومياً.">
   <meta name="twitter:image" content="https://iptv.kharbashat.cv/og-image.svg">
+  <link rel="icon" href="https://favicon.kharbashat.cv/favicon-round.ico" type="image/png" sizes="48x48">
+  <link rel="icon" href="https://favicon.kharbashat.cv/favicon-round-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="https://favicon.kharbashat.cv/favicon-round.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="https://favicon.kharbashat.cv/apple-touch-icon-round.png" sizes="180x180">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 </head>
@@ -38,11 +43,14 @@
     </label>
     <button id="exportCurrentBtn" class="tool-btn" type="button">⬇️ تصدير المعروض M3U</button>
     <button id="exportFavBtn" class="tool-btn" type="button">⭐ تصدير المفضلة M3U</button>
+    <button id="viewChannelsBtn" class="tool-btn active" type="button">📡 القنوات</button>
+    <button id="viewLibraryBtn" class="tool-btn" type="button">🎬 المكتبة</button>
+    <select id="countryFilter" class="tool-btn" aria-label="تصفية حسب البلد"><option value="all">🌍 كل البلدان</option></select>
     <button id="guideBtn" class="tool-btn" type="button" aria-expanded="false">📖 دليل التركيب</button>
     <span id="stats" class="stats"></span>
   </div>
 
-  <main>
+  <main id="channelsMain">
     <aside class="sidebar">
       <div class="sidebar-section favorites-section">
         <h3>⭐ المفضلة</h3>
@@ -57,6 +65,7 @@
     <section class="player-area">
       <div class="video-container">
         <video id="video" controls playsinline></video>
+        <iframe id="libraryFrame" title="مشغّل المكتبة" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" hidden></iframe>
         <div id="nowPlaying">📺 اختر قناة للبدء</div>
       </div>
       <div id="playerMsg" class="player-msg" hidden>
@@ -83,6 +92,16 @@
       </section>
     </section>
   </main>
+
+  <section class="library" id="library" hidden>
+    <div class="library-head">
+      <h2>🎬 مكتبة المسلسلات والأفلام</h2>
+      <input type="search" id="librarySearch" placeholder="🔍 ابحث في المكتبة...">
+    </div>
+    <p class="library-note">عناوين من مصادر قانونية فقط: تضمين يوتيوب الرسمي وملفات Internet Archive، وكل عنوان مكتوب مصدره وترخيصه.</p>
+    <nav class="categories library-filters" id="libraryFilters"></nav>
+    <div class="library-grid" id="libraryGrid"><p class="empty">⏳ جاري تحميل المكتبة...</p></div>
+  </section>
 
   <div id="toast" class="toast" hidden></div>
 
