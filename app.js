@@ -11,6 +11,7 @@ let channelMeta = {};
 let currentCountry = 'all';
 let libraryItems = [];
 let libraryType = 'all';
+let openSeries = null;
 
 /* ===== Constants ===== */
 const PLAYLIST_LOCAL = 'playlists/merged.m3u';
@@ -678,7 +679,7 @@ function renderLibrary() {
     const btn = document.createElement('button');
     btn.className = 'cat-btn' + (libraryType === t.id ? ' active' : '');
     btn.textContent = `${t.label} (${count})`;
-    btn.onclick = () => { libraryType = t.id; renderLibrary(); };
+    btn.onclick = () => { libraryType = t.id; openSeries = null; renderLibrary(); };
     filters.appendChild(btn);
   });
 
@@ -692,38 +693,94 @@ function renderLibrary() {
     return;
   }
 
-  // الحلقات مجمّعة تحت مسلسلها: عنوان لكل مسلسل بعدد حلقاته المعروضة،
-  // بدل مئة بطاقة مخلوطة. ترتيب المسلسلات كما في الكتالوج، والحلقات
-  // بترتيب أرقامها فيه.
-  grid.innerHTML = '';
-  let currentSeries = null;
+  // المكتبة مجموعات: بطاقة لكل مسلسل، وبضغطها تنفتح حلقاته جواها
+  // مرتبة برقم الحلقة مع رجوع واضح، بدل كل الحلقات ورا بعض.
+  // البحث يفتح المجموعات المطابقة لحاله حتى تظهر الحلقات المطلوبة.
+  const groups = [];
+  const bySeries = new Map();
+  const standalone = [];
   items.forEach(item => {
     const series = item.series || '';
-    if (series && series !== currentSeries) {
-      currentSeries = series;
-      const count = items.filter(i => (i.series || '') === series).length;
+    if (!series) { standalone.push(item); return; }
+    if (!bySeries.has(series)) {
+      const group = { series, episodes: [] };
+      bySeries.set(series, group);
+      groups.push(group);
+    }
+    bySeries.get(series).episodes.push(item);
+  });
+  groups.forEach(g => g.episodes.sort((a, b) => (a.episode || 0) - (b.episode || 0)));
+
+  grid.innerHTML = '';
+  const openGroup = !query && openSeries ? bySeries.get(openSeries) : null;
+
+  if (openGroup) {
+    const back = document.createElement('button');
+    back.className = 'tool-btn library-back';
+    back.type = 'button';
+    back.textContent = '↩️ رجوع لكل المسلسلات';
+    back.onclick = () => { openSeries = null; renderLibrary(); };
+    grid.appendChild(back);
+    const head = document.createElement('h3');
+    head.className = 'library-series-head';
+    const year = openGroup.episodes[0] && openGroup.episodes[0].year;
+    head.innerHTML = `${escapeHtml(openGroup.series)} <span>(${openGroup.episodes.length} ${openGroup.episodes.length === 1 ? 'حلقة' : 'حلقات'}${year ? ` · ${escapeHtml(String(year))}` : ''})</span>`;
+    grid.appendChild(head);
+    openGroup.episodes.forEach(item => grid.appendChild(libraryEpisodeCard(item)));
+    return;
+  }
+
+  if (query) {
+    groups.forEach(group => {
       const head = document.createElement('h3');
       head.className = 'library-series-head';
-      head.innerHTML = `${escapeHtml(series)} <span>(${count} ${count === 1 ? 'حلقة' : 'حلقات'}${item.year ? ` · ${escapeHtml(String(item.year))}` : ''})</span>`;
+      const year = group.episodes[0] && group.episodes[0].year;
+      head.innerHTML = `${escapeHtml(group.series)} <span>(${group.episodes.length} ${group.episodes.length === 1 ? 'حلقة' : 'حلقات'}${year ? ` · ${escapeHtml(String(year))}` : ''})</span>`;
       grid.appendChild(head);
-    }
+      group.episodes.forEach(item => grid.appendChild(libraryEpisodeCard(item)));
+    });
+    standalone.forEach(item => grid.appendChild(libraryEpisodeCard(item)));
+    return;
+  }
+
+  groups.forEach(group => {
+    const first = group.episodes[0] || {};
     const card = document.createElement('article');
-    card.className = 'library-card';
+    card.className = 'library-card library-series-card';
     card.innerHTML = `
-      ${item.poster ? `<img class="library-poster" src="${escapeAttr(item.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
+      ${first.poster ? `<img class="library-poster" src="${escapeAttr(first.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
       <div class="library-body">
-        <h4>${escapeHtml(item.title || '')}${item.year ? ` <span class="library-year">(${escapeHtml(String(item.year))})</span>` : ''}</h4>
-        <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))}${item.duration ? ` · ⏱ ${escapeHtml(item.duration)}` : ''} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
-        ${item.description ? `<p class="library-desc">${escapeHtml(item.description)}</p>` : ''}
-        ${item.externalOnly
-          ? `<a class="tool-btn library-play" href="${escapeAttr(item.url || '#')}" target="_blank" rel="noopener noreferrer">▶️ افتح على يوتيوب</a>`
-          : '<button class="tool-btn library-play" type="button">▶️ تشغيل</button>'}
+        <h4>${escapeHtml(group.series)}${first.year ? ` <span class="library-year">(${escapeHtml(String(first.year))})</span>` : ''}</h4>
+        <p class="library-meta">${group.episodes.length} ${group.episodes.length === 1 ? 'حلقة' : 'حلقات'}</p>
+        <button class="tool-btn library-play" type="button">📂 عرض الحلقات</button>
       </div>`;
-    if (!item.externalOnly) {
-      card.querySelector('.library-play').onclick = () => playLibraryItem(item);
-    }
+    card.onclick = () => {
+      openSeries = group.series;
+      renderLibrary();
+      document.getElementById('libraryGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
     grid.appendChild(card);
   });
+  standalone.forEach(item => grid.appendChild(libraryEpisodeCard(item)));
+}
+
+function libraryEpisodeCard(item) {
+  const card = document.createElement('article');
+  card.className = 'library-card';
+  card.innerHTML = `
+    ${item.poster ? `<img class="library-poster" src="${escapeAttr(item.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
+    <div class="library-body">
+      <h4>${escapeHtml(item.title || '')}${item.year ? ` <span class="library-year">(${escapeHtml(String(item.year))})</span>` : ''}</h4>
+      <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))}${item.duration ? ` · ⏱ ${escapeHtml(item.duration)}` : ''} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
+      ${item.description ? `<p class="library-desc">${escapeHtml(item.description)}</p>` : ''}
+      ${item.externalOnly
+        ? `<a class="tool-btn library-play" href="${escapeAttr(item.url || '#')}" target="_blank" rel="noopener noreferrer">▶️ افتح على يوتيوب</a>`
+        : '<button class="tool-btn library-play" type="button">▶️ تشغيل</button>'}
+    </div>`;
+  if (!item.externalOnly) {
+    card.querySelector('.library-play').onclick = () => playLibraryItem(item);
+  }
+  return card;
 }
 
 // المشغّل يعيش أصلاً داخل قسم القنوات. عند تشغيل حلقة ننقله لأعلى
@@ -846,6 +903,20 @@ function showView(view) {
   document.getElementById('viewChannelsBtn').classList.toggle('active', !isLibrary);
   document.getElementById('viewLibraryBtn').classList.toggle('active', isLibrary);
 }
+// كلمة «لوحة IPTV» بالهيدر ترجع للصفحة الرئيسية من أي مكان:
+// عرض القنوات، بلا بحث، والمكتبة على مجموعاتها من أولها.
+document.getElementById('homeLink').addEventListener('click', (e) => {
+  e.preventDefault();
+  stopLibraryFrame();
+  openSeries = null;
+  const librarySearch = document.getElementById('librarySearch');
+  if (librarySearch) librarySearch.value = '';
+  renderLibrary();
+  const search = document.getElementById('search');
+  if (search && search.value) { search.value = ''; applyFilters(); }
+  showView('channels');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
 document.getElementById('viewChannelsBtn').addEventListener('click', () => showView('channels'));
 document.getElementById('viewLibraryBtn').addEventListener('click', () => showView('library'));
 const librarySearchEl = document.getElementById('librarySearch');
