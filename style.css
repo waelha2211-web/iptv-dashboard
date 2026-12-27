@@ -616,4 +616,41 @@ main {
 }
 .library { flex: 1; overflow-y: auto; width: 100%; }
 .library[hidden], main[hidden] { display: none; }
+a.library-play { text-decoration: none; display: inline-block; }
+/* المشغّل المنقول لأعلى المكتبة: يلتصق بالأعلى أثناء تصفح البطاقات
+   تحته، بدل اختفاء المكتبة والرجوع لقائمة القنوات عند التشغيل */
+.library .player-area {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  max-width: 880px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.library .video-container {
+  flex: none;
+  aspect-ratio: 16 / 9;
+  max-height: 62dvh;
+  min-height: 0;
+}
 .tool-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 768px) {
+  /* على الهاتف الصفحة نفسها تتمّرر، فلا حاوية تمرير داخلية للمكتبة
+     حتى يلتصق المشغّل أعلى الشاشة أثناء تصفح البطاقات تحته */
+  .library { overflow-y: visible; }
+}
+.library .video-container iframe { min-height: 0; }
+/* عناوين المسلسلات فوق حلقاتها داخل شبكة المكتبة */
+.library-series-head {
+  grid-column: 1 / -1;
+  margin: 20px 0 0;
+  font-size: 18px;
+}
+.library-series-head:first-child { margin-top: 0; }
+.library-series-head span {
+  color: var(--text-dim);
+  font-weight: normal;
+  font-size: 13px;
+}

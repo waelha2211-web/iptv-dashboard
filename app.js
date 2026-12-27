@@ -685,31 +685,70 @@ function renderLibrary() {
   const query = normalizeText((document.getElementById('librarySearch') || {}).value || '');
   const items = libraryItems.filter(i =>
     (libraryType === 'all' || i.type === libraryType) &&
-    (!query || normalizeText(`${i.title || ''} ${i.year || ''}`).includes(query)));
+    (!query || normalizeText(`${i.series || ''} ${i.title || ''} ${i.year || ''}`).includes(query)));
 
   if (!items.length) {
     grid.innerHTML = '<p class="empty">لا عناوين مطابقة بعد — المكتبة تُبنى من مصادر قانونية فقط (يوتيوب الرسمي وInternet Archive) وتُضاف عناوينها بعد فحص كل رابط.</p>';
     return;
   }
 
+  // الحلقات مجمّعة تحت مسلسلها: عنوان لكل مسلسل بعدد حلقاته المعروضة،
+  // بدل مئة بطاقة مخلوطة. ترتيب المسلسلات كما في الكتالوج، والحلقات
+  // بترتيب أرقامها فيه.
   grid.innerHTML = '';
+  let currentSeries = null;
   items.forEach(item => {
+    const series = item.series || '';
+    if (series && series !== currentSeries) {
+      currentSeries = series;
+      const count = items.filter(i => (i.series || '') === series).length;
+      const head = document.createElement('h3');
+      head.className = 'library-series-head';
+      head.innerHTML = `${escapeHtml(series)} <span>(${count} ${count === 1 ? 'حلقة' : 'حلقات'}${item.year ? ` · ${escapeHtml(String(item.year))}` : ''})</span>`;
+      grid.appendChild(head);
+    }
     const card = document.createElement('article');
     card.className = 'library-card';
     card.innerHTML = `
       ${item.poster ? `<img class="library-poster" src="${escapeAttr(item.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
       <div class="library-body">
         <h4>${escapeHtml(item.title || '')}${item.year ? ` <span class="library-year">(${escapeHtml(String(item.year))})</span>` : ''}</h4>
-        <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
+        <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))}${item.duration ? ` · ⏱ ${escapeHtml(item.duration)}` : ''} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
         ${item.description ? `<p class="library-desc">${escapeHtml(item.description)}</p>` : ''}
-        <button class="tool-btn library-play" type="button">▶️ تشغيل</button>
+        ${item.externalOnly
+          ? `<a class="tool-btn library-play" href="${escapeAttr(item.url || '#')}" target="_blank" rel="noopener noreferrer">▶️ افتح على يوتيوب</a>`
+          : '<button class="tool-btn library-play" type="button">▶️ تشغيل</button>'}
       </div>`;
-    card.querySelector('.library-play').onclick = () => playLibraryItem(item);
+    if (!item.externalOnly) {
+      card.querySelector('.library-play').onclick = () => playLibraryItem(item);
+    }
     grid.appendChild(card);
   });
 }
 
+// المشغّل يعيش أصلاً داخل قسم القنوات. عند تشغيل حلقة ننقله لأعلى
+// قسم المكتبة حتى تبقى قائمة المكتبة تحته بدل الرجوع لقائمة القنوات،
+// ونعيده لمكانه عند العودة للقنوات. النقل قبل ضبط src حتى لا يُعاد
+// تحميل إطار يوتيوب.
+function movePlayerToLibrary() {
+  const player = document.querySelector('.player-area');
+  const library = document.getElementById('library');
+  if (player && library && player.parentElement !== library) {
+    library.insertBefore(player, library.firstChild);
+  }
+}
+
+function restorePlayerToChannels() {
+  const player = document.querySelector('.player-area');
+  const main = document.getElementById('channelsMain');
+  if (player && main && player.parentElement !== main) {
+    main.appendChild(player);
+  }
+}
+
 function playLibraryItem(item) {
+  if (item.externalOnly) return;
+  movePlayerToLibrary();
   const video = document.getElementById('video');
   const frame = document.getElementById('libraryFrame');
   const nowPlaying = document.getElementById('nowPlaying');
@@ -735,7 +774,7 @@ function playLibraryItem(item) {
     video.src = item.url;
     video.play().catch(() => {});
   }
-  showView('channels');
+  showView('library');
   document.querySelector('.player-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
@@ -801,6 +840,7 @@ if (countryFilterEl) countryFilterEl.addEventListener('change', (e) => {
 });
 function showView(view) {
   const isLibrary = view === 'library';
+  if (!isLibrary) restorePlayerToChannels();
   document.getElementById('channelsMain').hidden = isLibrary;
   document.getElementById('library').hidden = !isLibrary;
   document.getElementById('viewChannelsBtn').classList.toggle('active', !isLibrary);
