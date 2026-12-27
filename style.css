@@ -642,3 +642,15 @@ a.library-play { text-decoration: none; display: inline-block; }
   .library { overflow-y: visible; }
 }
 .library .video-container iframe { min-height: 0; }
+/* عناوين المسلسلات فوق حلقاتها داخل شبكة المكتبة */
+.library-series-head {
+  grid-column: 1 / -1;
+  margin: 20px 0 0;
+  font-size: 18px;
+}
+.library-series-head:first-child { margin-top: 0; }
+.library-series-head span {
+  color: var(--text-dim);
+  font-weight: normal;
+  font-size: 13px;
+}

@@ -685,22 +685,35 @@ function renderLibrary() {
   const query = normalizeText((document.getElementById('librarySearch') || {}).value || '');
   const items = libraryItems.filter(i =>
     (libraryType === 'all' || i.type === libraryType) &&
-    (!query || normalizeText(`${i.title || ''} ${i.year || ''}`).includes(query)));
+    (!query || normalizeText(`${i.series || ''} ${i.title || ''} ${i.year || ''}`).includes(query)));
 
   if (!items.length) {
     grid.innerHTML = '<p class="empty">لا عناوين مطابقة بعد — المكتبة تُبنى من مصادر قانونية فقط (يوتيوب الرسمي وInternet Archive) وتُضاف عناوينها بعد فحص كل رابط.</p>';
     return;
   }
 
+  // الحلقات مجمّعة تحت مسلسلها: عنوان لكل مسلسل بعدد حلقاته المعروضة،
+  // بدل مئة بطاقة مخلوطة. ترتيب المسلسلات كما في الكتالوج، والحلقات
+  // بترتيب أرقامها فيه.
   grid.innerHTML = '';
+  let currentSeries = null;
   items.forEach(item => {
+    const series = item.series || '';
+    if (series && series !== currentSeries) {
+      currentSeries = series;
+      const count = items.filter(i => (i.series || '') === series).length;
+      const head = document.createElement('h3');
+      head.className = 'library-series-head';
+      head.innerHTML = `${escapeHtml(series)} <span>(${count} ${count === 1 ? 'حلقة' : 'حلقات'}${item.year ? ` · ${escapeHtml(String(item.year))}` : ''})</span>`;
+      grid.appendChild(head);
+    }
     const card = document.createElement('article');
     card.className = 'library-card';
     card.innerHTML = `
       ${item.poster ? `<img class="library-poster" src="${escapeAttr(item.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
       <div class="library-body">
         <h4>${escapeHtml(item.title || '')}${item.year ? ` <span class="library-year">(${escapeHtml(String(item.year))})</span>` : ''}</h4>
-        <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
+        <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))}${item.duration ? ` · ⏱ ${escapeHtml(item.duration)}` : ''} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
         ${item.description ? `<p class="library-desc">${escapeHtml(item.description)}</p>` : ''}
         ${item.externalOnly
           ? `<a class="tool-btn library-play" href="${escapeAttr(item.url || '#')}" target="_blank" rel="noopener noreferrer">▶️ افتح على يوتيوب</a>`
