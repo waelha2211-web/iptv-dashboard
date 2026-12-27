@@ -9,6 +9,8 @@
   --accent-hover: #6ba0ff;
   --danger: #ff4f6d;
   --success: #4fd18c;
+  /* ارتفاع الشريط العلوي، يقيسه app.js ويضبطه عند تغيير العرض */
+  --header-height: 64px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,6 +39,11 @@ header {
   align-items: center;
   flex-wrap: wrap;
   flex-shrink: 0;
+  /* الشريط العلوي يبقى ظاهراً دائماً فوق المشغّل الملتصق، حتى يبقى
+     الرجوع للصفحة الرئيسية ممكناً أثناء التشغيل والتمرير */
+  position: sticky;
+  top: 0;
+  z-index: 30;
 }
 
 header h1 {
@@ -331,7 +338,8 @@ main {
   .video-container {
     order: 1;
     position: sticky;
-    top: 0;
+    /* تحت الشريط العلوي الظاهر دائماً، لا فوقه */
+    top: var(--header-height);
     z-index: 20;
     flex: none;
     aspect-ratio: 16 / 9;
@@ -646,6 +654,8 @@ a.library-play { text-decoration: none; display: inline-block; }
   /* على الهاتف الصفحة نفسها تتمّرر، فلا حاوية تمرير داخلية للمكتبة
      حتى يلتصق المشغّل أعلى الشاشة أثناء تصفح البطاقات تحته */
   .library { overflow-y: visible; }
+  /* المشغّل الملتصق يقف تحت الشريط العلوي الظاهر دائماً، لا فوقه */
+  .library .player-area { top: var(--header-height); }
 }
 .library .video-container iframe { min-height: 0; }
 /* عناوين المسلسلات فوق حلقاتها داخل شبكة المكتبة */

@@ -903,6 +903,20 @@ function showView(view) {
   document.getElementById('viewChannelsBtn').classList.toggle('active', !isLibrary);
   document.getElementById('viewLibraryBtn').classList.toggle('active', isLibrary);
 }
+// الشريط العلوي يبقى ظاهراً دائماً (sticky)، والمشغّل الملتصق يقف
+// تحته لا فوقه حتى يبقى الرجوع للرئيسية ممكناً أثناء التشغيل
+// والتمرير. ارتفاع الشريط يختلف بين الهاتف وسطح المكتب، فنقيسه.
+function syncHeaderHeight() {
+  const header = document.querySelector('header');
+  if (header) {
+    document.documentElement.style.setProperty(
+      '--header-height', `${header.offsetHeight}px`);
+  }
+}
+syncHeaderHeight();
+window.addEventListener('resize', syncHeaderHeight);
+window.addEventListener('load', syncHeaderHeight);
+
 // كلمة «لوحة IPTV» بالهيدر ترجع للصفحة الرئيسية من أي مكان:
 // عرض القنوات، بلا بحث، والمكتبة على مجموعاتها من أولها.
 document.getElementById('homeLink').addEventListener('click', (e) => {
