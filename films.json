@@ -29,7 +29,7 @@
    "type": "film",
    "genre": "أكشن/رومانسي",
    "duration": "2:04",
-   "rating": "+16",
+   "rating": "PG",
    "url": "https://play.yango.com/ar/movies/film/ff0dd744ecc641b7a24549b20ffe2316",
    "embed": null,
    "poster": "https://ott-avatars.akamaized.net/get-ott/12808873/2a000001936349eb1468f8da45db040dadd0/1200x630",
@@ -38,7 +38,7 @@
    "license": "رابط لصفحة الفيلم على منصة مرخّصة — بدون تضمين",
    "yearVerifiedFrom": "صفحة المنصة + ويكيبيديا/elcinema",
    "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان",
-   "ratingNote": "التصنيف العمري +16 بحسب elcinema/السينما.كوم، تُحقق 2027-01-01"
+   "ratingNote": "restriction.age=pg على Yango Play (elcinema يذكر +16) — ليست 18+ بأي مصدر، تُحقق 2027-01-01"
   },
   {
    "series": null,
@@ -195,7 +195,7 @@
    "type": "film",
    "genre": "أكشن",
    "duration": "1:41",
-   "rating": "جمهور عام",
+   "rating": "18+",
    "url": "https://shahid.mbc.net/ar/movies/%D8%A7%D9%84%D8%B3%D8%B1%D8%A8/movie-49923248482465",
    "embed": null,
    "poster": "https://shahid.mbc.net/mediaObject/25446a74-f56f-449a-a5a0-0ace323eed4c?height=720&width=1280&croppingPoint=&version=1&type=jpg",
@@ -204,7 +204,7 @@
    "license": "رابط لصفحة الفيلم على منصة مرخّصة — بدون تضمين",
    "yearVerifiedFrom": "صفحة المنصة + ويكيبيديا/elcinema",
    "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان",
-   "ratingNote": "تصنيف السينما.كوم: الجمهور العام، تُحقق 2027-01-01"
+   "ratingNote": "شارة 18+ على صفحة شاهد نفسها (رغم تصنيف السينما.كوم جمهور عام) — اعتُمدت شارة المنصة احتياطاً، تُحقق 2027-01-01"
   },
   {
    "series": null,
