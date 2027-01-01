@@ -675,12 +675,15 @@ async function loadLibraryFile(url) {
 
 // المكتبة ملفان: library.json للحلقات المضمّنة، وfilms.json لبطاقات
 // الأفلام «افتح على المنصة». فشل أحدهما لا يُسقط الثاني.
+// الأفلام دائماً على منصتها (Yango/شاهد) ولا تُشغَّل داخل اللوحة،
+// فنفرض externalOnly عند التحميل حتى لو غابت العلامة من البيانات —
+// بدونها كان زر «تشغيل» يمرّر رابط صفحة المنصة لمشغّل الفيديو فتطلع شاشة سودا.
 async function loadLibrary() {
   const [episodes, films] = await Promise.all([
     loadLibraryFile(LIBRARY_URL),
     loadLibraryFile(FILMS_URL)
   ]);
-  return [...episodes, ...films];
+  return [...episodes, ...films.map(film => ({ ...film, externalOnly: true }))];
 }
 
 // أفلام 18+ مخفية بالفلتر الافتراضي حتى لا تطلع للعيلة،
