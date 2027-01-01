@@ -698,3 +698,21 @@ a.library-play { text-decoration: none; display: inline-block; }
 /* عنوان اللوحة رابط للصفحة الرئيسية، بشكله نفسه */
 header h1 a { color: inherit; text-decoration: none; cursor: pointer; }
 header h1 a:hover { color: var(--accent); }
+
+/* تابع المشاهدة + أزرار بطاقة الحلقة */
+.library-continue { margin: 4px 0 14px; }
+.library-continue-head { margin: 0 0 10px; font-size: 17px; }
+.library-continue-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+.library-progress { margin: 0; color: var(--accent); font-size: 12px; font-weight: bold; }
+.library-card-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.library-card-actions .library-play { align-self: auto; }
+.library-remove { padding-inline: 10px; }
+#libraryNextBtn { font-weight: bold; }
+@media (max-width: 640px) {
+  .library-continue-row { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+}
+.library-adult-toggle { display: inline-flex; margin: 0 0 12px; }

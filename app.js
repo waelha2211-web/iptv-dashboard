@@ -12,6 +12,11 @@ let currentCountry = 'all';
 let libraryItems = [];
 let libraryType = 'all';
 let openSeries = null;
+let libraryShowAdult = false;
+let currentLibraryItem = null;
+let ytPlayer = null;
+let ytApiPromise = null;
+let libraryProgressTimer = null;
 
 /* ===== Constants ===== */
 const PLAYLIST_LOCAL = 'playlists/merged.m3u';
@@ -20,6 +25,9 @@ const FAV_KEY = 'iptv_favorites_v1';
 const MERGED_PLAYLIST_URL = 'https://iptv.kharbashat.cv/playlists/merged.m3u';
 const CHANNEL_META_URL = 'playlists/channel-meta.json';
 const LIBRARY_URL = 'library.json';
+const FILMS_URL = 'films.json';
+const LIBRARY_PROGRESS_KEY = 'iptv_library_progress_v1';
+const LIBRARY_AUTONEXT_KEY = 'iptv_library_autonext_v1';
 
 /* ===== Categories ===== */
 const CATEGORIES = [
@@ -644,7 +652,7 @@ function renderCountryFilter() {
 // رسمي (يوتيوب) أو ملف مباشر من Internet Archive، بلا قوائم مقرصنة.
 const LIBRARY_TYPES = [
   { id: 'all', label: 'الكل' },
-  { id: 'movie', label: 'أفلام' },
+  { id: 'film', label: 'أفلام' },
   { id: 'series', label: 'مسلسلات' },
   { id: 'documentary', label: 'وثائقي' }
 ];
@@ -654,15 +662,217 @@ function libraryTypeLabel(type) {
   return found ? found.label : type;
 }
 
-async function loadLibrary() {
+async function loadLibraryFile(url) {
   try {
-    const res = await fetch(LIBRARY_URL, { cache: 'no-store' });
+    const res = await fetch(url, { cache: 'no-store' });
     if (!res.ok) return [];
     const data = await res.json();
     return Array.isArray(data) ? data : (data.items || []);
   } catch {
     return [];
   }
+}
+
+// المكتبة ملفان: library.json للحلقات المضمّنة، وfilms.json لبطاقات
+// الأفلام «افتح على المنصة». فشل أحدهما لا يُسقط الثاني.
+async function loadLibrary() {
+  const [episodes, films] = await Promise.all([
+    loadLibraryFile(LIBRARY_URL),
+    loadLibraryFile(FILMS_URL)
+  ]);
+  return [...episodes, ...films];
+}
+
+// أفلام 18+ مخفية بالفلتر الافتراضي حتى لا تطلع للعيلة،
+// وتظهر فقط إذا فعّل المشاهد مفتاح «إظهار أفلام 18+».
+function libraryItemVisible(item) {
+  return libraryShowAdult || item.rating !== '18+';
+}
+
+
+/* ===== تابع المشاهدة: تقدم محلي بالمتصفح فقط ===== */
+// نحفظ لكل حلقة: آخر مكان توقف (ثوانٍ من مشغّل يوتيوب الرسمي)،
+// و«شاهدتها» عند بلوغ 95% أو انتهاء الحلقة، ووقت آخر فتح.
+// كل ذلك في localStorage على جهاز المشاهد وحده، بلا خادم ولا حساب.
+function libraryItemKey(item) {
+  return item.url || `${item.series || ''}|${item.episode || ''}|${item.title || ''}`;
+}
+
+function loadLibraryProgress() {
+  try {
+    const raw = localStorage.getItem(LIBRARY_PROGRESS_KEY);
+    const data = raw ? JSON.parse(raw) : {};
+    return data && typeof data === 'object' ? data : {};
+  } catch { return {}; }
+}
+
+let libraryProgress = loadLibraryProgress();
+
+function saveLibraryProgress() {
+  try { localStorage.setItem(LIBRARY_PROGRESS_KEY, JSON.stringify(libraryProgress)); } catch {}
+}
+
+function libraryProgressOf(item) {
+  return libraryProgress[libraryItemKey(item)] || null;
+}
+
+function touchLibraryProgress(item, patch) {
+  const key = libraryItemKey(item);
+  libraryProgress[key] = {
+    ...(libraryProgress[key] || {}),
+    series: item.series || '', episode: item.episode || null,
+    title: item.title || '', poster: item.poster || '',
+    updatedAt: Date.now(), ...patch
+  };
+  saveLibraryProgress();
+  return libraryProgress[key];
+}
+
+function formatLibraryTime(seconds) {
+  const total = Math.max(0, Math.floor(seconds || 0));
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const sec = total % 60;
+  const mm = h ? String(m).padStart(2, '0') : String(m);
+  return `${h ? h + ':' : ''}${mm}:${String(sec).padStart(2, '0')}`;
+}
+
+function nextLibraryEpisode(item) {
+  if (!item || !item.series || !item.episode) return null;
+  return libraryItems.find(i => i.series === item.series && i.episode === item.episode + 1) || null;
+}
+
+function libraryAutoNextEnabled() {
+  const box = document.getElementById('libraryAutoNext');
+  return !!(box && box.checked);
+}
+
+// صف «تابع المشاهدة» بأعلى المكتبة: آخر الحلقات المفتوحة غير
+// المنتهية أولاً، وزر استئناف يرجع لمكان التوقف، و✕ للإزالة.
+function renderLibraryContinue() {
+  const wrap = document.getElementById('libraryContinue');
+  if (!wrap) return;
+  const query = normalizeText((document.getElementById('librarySearch') || {}).value || '');
+  const entries = Object.entries(libraryProgress)
+    .map(([key, entry]) => ({ key, ...entry }))
+    .filter(e => !e.watched)
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+    .slice(0, 6);
+  if (query || openSeries || !entries.length) { wrap.hidden = true; wrap.innerHTML = ''; return; }
+  wrap.hidden = false;
+  wrap.innerHTML = '<h3 class="library-continue-head">⏯️ تابع المشاهدة</h3>';
+  const row = document.createElement('div');
+  row.className = 'library-continue-row';
+  entries.forEach(entry => {
+    const item = libraryItems.find(i => libraryItemKey(i) === entry.key);
+    if (!item || item.type === 'film') return;
+    const card = document.createElement('article');
+    card.className = 'library-card library-continue-card';
+    card.innerHTML = `
+      ${item.poster ? `<img class="library-poster" src="${escapeAttr(item.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
+      <div class="library-body">
+        <h4>${escapeHtml(item.title || '')}</h4>
+        <p class="library-meta">${entry.position > 10 ? `⏸️ توقفت عند ${formatLibraryTime(entry.position)}` : 'آخر حلقة فتحتها'}</p>
+        <div class="library-card-actions">
+          ${item.externalOnly
+            ? `<a class="tool-btn library-play" href="${escapeAttr(item.url || '#')}" target="_blank" rel="noopener noreferrer">▶️ افتح على يوتيوب</a>`
+            : '<button class="tool-btn library-play" type="button">⏯️ استئناف</button>'}
+          <button class="tool-btn library-remove" type="button" title="إزالة من تابع المشاهدة">✕</button>
+        </div>
+      </div>`;
+    const playBtn = card.querySelector('.library-play');
+    if (item.externalOnly) {
+      playBtn.addEventListener('click', () => { touchLibraryProgress(item, {}); renderLibrary(); });
+    } else {
+      playBtn.onclick = () => playLibraryItem(item);
+    }
+    card.querySelector('.library-remove').onclick = () => {
+      delete libraryProgress[entry.key];
+      saveLibraryProgress();
+      renderLibrary();
+    };
+    row.appendChild(card);
+  });
+  if (!row.children.length) { wrap.hidden = true; wrap.innerHTML = ''; return; }
+  wrap.appendChild(row);
+}
+
+function updateLibraryNextButton() {
+  const btn = document.getElementById('libraryNextBtn');
+  const wrap = document.getElementById('libraryAutoNextWrap');
+  if (!btn) return;
+  const next = nextLibraryEpisode(currentLibraryItem);
+  btn.hidden = !next;
+  if (wrap) wrap.hidden = !next;
+  if (next) {
+    btn.textContent = next.externalOnly
+      ? `⏭️ الحلقة ${next.episode} على يوتيوب`
+      : `⏭️ الحلقة التالية (${next.episode})`;
+    btn.onclick = () => {
+      if (next.externalOnly) {
+        touchLibraryProgress(next, {});
+        window.open(next.url, '_blank', 'noopener');
+        renderLibrary();
+      } else {
+        playLibraryItem(next);
+      }
+    };
+  }
+}
+
+// مشغّل يوتيوب الرسمي عبر IFrame API لقراءة مكان التوقف وحفظه،
+// ولاستئناف الحلقة من حيث وقفت. إن تعذّر تحميله يبقى التشغيل
+// بالتضمين العادي ويُحفظ آخر فتح فقط.
+function loadYouTubeApi() {
+  if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise(resolve => {
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (previous) previous(); resolve(window.YT); };
+    const script = document.createElement('script');
+    script.src = 'https://www.youtube.com/iframe_api';
+    script.onerror = () => resolve(null);
+    document.head.appendChild(script);
+    setTimeout(() => resolve(window.YT || null), 8000);
+  });
+  return ytApiPromise;
+}
+
+function youtubeVideoId(item) {
+  const match = String(item.embed || item.url || '').match(/(?:embed\/|v=)([\w-]{6,})/);
+  return match ? match[1] : null;
+}
+
+function saveCurrentLibraryPosition() {
+  if (!currentLibraryItem || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+  try {
+    const position = ytPlayer.getCurrentTime() || 0;
+    const duration = typeof ytPlayer.getDuration === 'function' ? ytPlayer.getDuration() : 0;
+    if (position <= 0) return;
+    const watched = duration > 0 && position / duration >= 0.95;
+    touchLibraryProgress(currentLibraryItem, {
+      position: watched ? 0 : position,
+      ...(watched ? { watched: true } : {})
+    });
+  } catch {}
+}
+
+function startLibraryProgressTracking() {
+  stopLibraryProgressTracking();
+  libraryProgressTimer = setInterval(saveCurrentLibraryPosition, 5000);
+}
+
+function stopLibraryProgressTracking() {
+  if (libraryProgressTimer) { clearInterval(libraryProgressTimer); libraryProgressTimer = null; }
+}
+
+function onLibraryPlayerStateChange(event) {
+  // 0 = انتهت الحلقة: نعلّمها مشاهدة، ونشغّل التالية إن فعّلها المشاهد
+  if (event.data !== 0 || !currentLibraryItem) return;
+  touchLibraryProgress(currentLibraryItem, { position: 0, watched: true });
+  renderLibrary();
+  const next = nextLibraryEpisode(currentLibraryItem);
+  if (next && !next.externalOnly && libraryAutoNextEnabled()) playLibraryItem(next);
 }
 
 function renderLibrary() {
@@ -672,9 +882,10 @@ function renderLibrary() {
 
   filters.innerHTML = '';
   LIBRARY_TYPES.forEach(t => {
+    const visible = libraryItems.filter(libraryItemVisible);
     const count = t.id === 'all'
-      ? libraryItems.length
-      : libraryItems.filter(i => i.type === t.id).length;
+      ? visible.length
+      : visible.filter(i => i.type === t.id).length;
     if (t.id !== 'all' && count === 0) return;
     const btn = document.createElement('button');
     btn.className = 'cat-btn' + (libraryType === t.id ? ' active' : '');
@@ -683,10 +894,12 @@ function renderLibrary() {
     filters.appendChild(btn);
   });
 
+  renderLibraryContinue();
   const query = normalizeText((document.getElementById('librarySearch') || {}).value || '');
   const items = libraryItems.filter(i =>
+    libraryItemVisible(i) &&
     (libraryType === 'all' || i.type === libraryType) &&
-    (!query || normalizeText(`${i.series || ''} ${i.title || ''} ${i.year || ''}`).includes(query)));
+    (!query || normalizeText(`${i.series || ''} ${i.title || ''} ${i.year || ''} ${i.genre || ''} ${i.platform || ''}`).includes(query)));
 
   if (!items.length) {
     grid.innerHTML = '<p class="empty">لا عناوين مطابقة بعد — المكتبة تُبنى من مصادر قانونية فقط (يوتيوب الرسمي وInternet Archive) وتُضاف عناوينها بعد فحص كل رابط.</p>';
@@ -751,7 +964,7 @@ function renderLibrary() {
       ${first.poster ? `<img class="library-poster" src="${escapeAttr(first.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
       <div class="library-body">
         <h4>${escapeHtml(group.series)}${first.year ? ` <span class="library-year">(${escapeHtml(String(first.year))})</span>` : ''}</h4>
-        <p class="library-meta">${group.episodes.length} ${group.episodes.length === 1 ? 'حلقة' : 'حلقات'}</p>
+        <p class="library-meta">${group.episodes.length} ${group.episodes.length === 1 ? 'حلقة' : 'حلقات'}${(() => { const seen = group.episodes.filter(ep => (libraryProgressOf(ep) || {}).watched).length; return seen ? ` · ✅ شاهدت ${seen} منها` : ''; })()}</p>
         <button class="tool-btn library-play" type="button">📂 عرض الحلقات</button>
       </div>`;
     card.onclick = () => {
@@ -768,19 +981,38 @@ function renderLibrary() {
 function libraryEpisodeCard(item) {
   const card = document.createElement('article');
   card.className = 'library-card';
+  const progress = libraryProgressOf(item);
+  const resumeAt = progress && !progress.watched && progress.position > 10 ? progress.position : 0;
   card.innerHTML = `
     ${item.poster ? `<img class="library-poster" src="${escapeAttr(item.poster)}" alt="" loading="lazy" onerror="this.remove()">` : '<div class="library-poster placeholder">🎬</div>'}
     <div class="library-body">
       <h4>${escapeHtml(item.title || '')}${item.year ? ` <span class="library-year">(${escapeHtml(String(item.year))})</span>` : ''}</h4>
-      <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))}${item.duration ? ` · ⏱ ${escapeHtml(item.duration)}` : ''} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
+      <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))}${item.genre ? ` · ${escapeHtml(item.genre)}` : ''}${item.duration ? ` · ⏱ ${escapeHtml(item.duration)}` : ''}${item.rating ? ` · ${escapeHtml(item.rating)}` : ''} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
+      ${progress && progress.watched ? '<p class="library-progress">✅ شاهدتها</p>' : ''}
+      ${resumeAt ? `<p class="library-progress">⏸️ توقفت عند ${formatLibraryTime(resumeAt)}</p>` : ''}
       ${item.description ? `<p class="library-desc">${escapeHtml(item.description)}</p>` : ''}
-      ${item.externalOnly
-        ? `<a class="tool-btn library-play" href="${escapeAttr(item.url || '#')}" target="_blank" rel="noopener noreferrer">▶️ افتح على يوتيوب</a>`
-        : '<button class="tool-btn library-play" type="button">▶️ تشغيل</button>'}
+      <div class="library-card-actions">
+        ${item.externalOnly
+          ? `<a class="tool-btn library-play" href="${escapeAttr(item.url || '#')}" target="_blank" rel="noopener noreferrer">${item.type === 'film' ? `▶️ افتح على ${escapeHtml(item.platform || 'المنصة')}` : '▶️ افتح على يوتيوب'}</a>`
+          : `<button class="tool-btn library-play" type="button">${resumeAt ? '⏯️ استئناف' : '▶️ تشغيل'}</button>`}
+        <button class="tool-btn library-watched" type="button">${progress && progress.watched ? '↩️ إلغاء المشاهدة' : '✅ شاهدتها'}</button>
+      </div>
     </div>`;
-  if (!item.externalOnly) {
-    card.querySelector('.library-play').onclick = () => playLibraryItem(item);
+  const playBtn = card.querySelector('.library-play');
+  if (item.externalOnly) {
+    // الفيلم يفتح على منصته: لا نضيفه لـ«تابع المشاهدة» لأن مكان
+    // التوقف عند المنصة لا عندنا. الحلقة الخارجية تُحفظ كآخر فتح.
+    if (item.type !== 'film') {
+      playBtn.addEventListener('click', () => { touchLibraryProgress(item, {}); renderLibrary(); });
+    }
+  } else {
+    playBtn.onclick = () => playLibraryItem(item);
   }
+  card.querySelector('.library-watched').onclick = () => {
+    const nowWatched = !(libraryProgressOf(item) || {}).watched;
+    touchLibraryProgress(item, { watched: nowWatched, ...(nowWatched ? { position: 0 } : {}) });
+    renderLibrary();
+  };
   return card;
 }
 
@@ -808,6 +1040,11 @@ function restorePlayerToChannels() {
 
 function playLibraryItem(item) {
   if (item.externalOnly) return;
+  saveCurrentLibraryPosition();
+  currentLibraryItem = item;
+  const saved = libraryProgressOf(item);
+  const resumeAt = saved && !saved.watched && saved.position > 10 ? Math.floor(saved.position) : 0;
+  touchLibraryProgress(item, saved && saved.watched ? { watched: false } : {});
   movePlayerToLibrary();
   const video = document.getElementById('video');
   const frame = document.getElementById('libraryFrame');
@@ -820,13 +1057,30 @@ function playLibraryItem(item) {
   updateFavBtn();
 
   if (item.embed) {
-    // تضمين رسمي (يوتيوب): المشغّل الرسمي داخل إطار
+    // تضمين رسمي (يوتيوب): المشغّل الرسمي داخل إطار، مع استئناف
+    // من مكان التوقف المحفوظ وتتبّع التقدم عبر IFrame API
     video.pause();
     video.removeAttribute('src');
     video.load();
     video.hidden = true;
-    frame.src = item.embed;
     frame.hidden = false;
+    const videoId = youtubeVideoId(item);
+    if (ytPlayer && typeof ytPlayer.loadVideoById === 'function' && videoId) {
+      ytPlayer.loadVideoById({ videoId, startSeconds: resumeAt });
+      startLibraryProgressTracking();
+    } else {
+      const sep = item.embed.includes('?') ? '&' : '?';
+      frame.src = `${item.embed}${sep}enablejsapi=1&autoplay=1${resumeAt ? `&start=${resumeAt}` : ''}`;
+      loadYouTubeApi().then(YT => {
+        if (!YT || currentLibraryItem !== item || ytPlayer) return;
+        try {
+          ytPlayer = new YT.Player('libraryFrame', {
+            events: { onStateChange: onLibraryPlayerStateChange }
+          });
+          startLibraryProgressTracking();
+        } catch {}
+      });
+    }
   } else if (item.url) {
     frame.hidden = true;
     frame.removeAttribute('src');
@@ -834,6 +1088,8 @@ function playLibraryItem(item) {
     video.src = item.url;
     video.play().catch(() => {});
   }
+  updateLibraryNextButton();
+  renderLibrary();
   showView('library');
   syncStickyHeights();
   // نمرّر الشبكة لا المشغّل: المشغّل ملتصق فيبقى ظاهراً، وهامش
@@ -843,13 +1099,21 @@ function playLibraryItem(item) {
 }
 
 function stopLibraryFrame() {
+  saveCurrentLibraryPosition();
+  stopLibraryProgressTracking();
   const frame = document.getElementById('libraryFrame');
   const video = document.getElementById('video');
   if (frame && !frame.hidden) {
+    if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
+      try { ytPlayer.stopVideo(); } catch {}
+    } else {
+      frame.removeAttribute('src');
+    }
     frame.hidden = true;
-    frame.removeAttribute('src');
     video.hidden = false;
   }
+  currentLibraryItem = null;
+  updateLibraryNextButton();
 }
 
 /* ===== Init ===== */
@@ -957,6 +1221,11 @@ document.getElementById('viewChannelsBtn').addEventListener('click', () => showV
 document.getElementById('viewLibraryBtn').addEventListener('click', () => showView('library'));
 const librarySearchEl = document.getElementById('librarySearch');
 if (librarySearchEl) librarySearchEl.addEventListener('input', renderLibrary);
+const libraryShowAdultEl = document.getElementById('libraryShowAdult');
+if (libraryShowAdultEl) libraryShowAdultEl.addEventListener('change', () => {
+  libraryShowAdult = libraryShowAdultEl.checked;
+  renderLibrary();
+});
 document.getElementById('browserOnly').addEventListener('change', (e) => {
   browserOnly = e.target.checked;
   applyFilters();
@@ -974,6 +1243,20 @@ document.getElementById('guideBtn').addEventListener('click', (e) => {
   const guide = document.getElementById('guide');
   guide.hidden = !guide.hidden;
   e.currentTarget.setAttribute('aria-expanded', String(!guide.hidden));
+});
+
+// تفضيل «تشغيل التالية تلقائياً» محفوظ على الجهاز، وحفظ مكان
+// التوقف عند إغلاق الصفحة أو إخفائها حتى لا يضيع آخر تقدم.
+const libraryAutoNextEl = document.getElementById('libraryAutoNext');
+if (libraryAutoNextEl) {
+  try { libraryAutoNextEl.checked = localStorage.getItem(LIBRARY_AUTONEXT_KEY) === '1'; } catch {}
+  libraryAutoNextEl.addEventListener('change', () => {
+    try { localStorage.setItem(LIBRARY_AUTONEXT_KEY, libraryAutoNextEl.checked ? '1' : '0'); } catch {}
+  });
+}
+window.addEventListener('beforeunload', saveCurrentLibraryPosition);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveCurrentLibraryPosition();
 });
 
 init();
