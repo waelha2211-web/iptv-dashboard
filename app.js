@@ -680,6 +680,10 @@ async function loadLibrary() {
     loadLibraryFile(LIBRARY_URL),
     loadLibraryFile(FILMS_URL)
   ]);
+  // أفلام films.json بطاقات «افتح على المنصة» بلا تضمين: نعلّمها
+  // externalOnly هنا حتى لا يحاول المشغّل تشغيل صفحة المنصة كفيديو
+  // لو نسيت العلامة بالبيانات.
+  films.forEach(f => { if (!f.embed) f.externalOnly = true; });
   return [...episodes, ...films];
 }
 
