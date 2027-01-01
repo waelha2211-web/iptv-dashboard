@@ -979,7 +979,9 @@ function renderLibrary() {
     };
     grid.appendChild(card);
   });
-  standalone.forEach(item => grid.appendChild(libraryEpisodeCard(item)));
+  standalone
+    .sort((a, b) => (a.externalOnly ? 1 : 0) - (b.externalOnly ? 1 : 0))
+    .forEach(item => grid.appendChild(libraryEpisodeCard(item)));
 }
 
 function libraryEpisodeCard(item) {
@@ -992,6 +994,9 @@ function libraryEpisodeCard(item) {
     <div class="library-body">
       <h4>${escapeHtml(item.title || '')}${item.year ? ` <span class="library-year">(${escapeHtml(String(item.year))})</span>` : ''}</h4>
       <p class="library-meta">${escapeHtml(libraryTypeLabel(item.type))}${item.genre ? ` · ${escapeHtml(item.genre)}` : ''}${item.duration ? ` · ⏱ ${escapeHtml(item.duration)}` : ''}${item.rating ? ` · ${escapeHtml(item.rating)}` : ''} · ${escapeHtml(item.source || '')}${item.license ? ` · ${escapeHtml(item.license)}` : ''}</p>
+      ${item.type === 'film' ? (item.externalOnly
+        ? '<p class="library-badge library-badge-external">🌍 خارجي — يفتح على منصته، وقد لا يتاح في سوريا</p>'
+        : '<p class="library-badge library-badge-internal">▶️ يشتغل داخل المنصة</p>') : ''}
       ${progress && progress.watched ? '<p class="library-progress">✅ شاهدتها</p>' : ''}
       ${resumeAt ? `<p class="library-progress">⏸️ توقفت عند ${formatLibraryTime(resumeAt)}</p>` : ''}
       ${item.description ? `<p class="library-desc">${escapeHtml(item.description)}</p>` : ''}

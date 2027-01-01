@@ -723,3 +723,7 @@ header h1 a:hover { color: var(--accent); }
   .library-continue-row { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 }
 .library-adult-toggle { display: inline-flex; margin: 0 0 12px; }
+
+.library-badge { margin: 4px 0 0; font-size: 12px; font-weight: 700; }
+.library-badge-internal { color: #4ade80; }
+.library-badge-external { color: #fbbf24; }
