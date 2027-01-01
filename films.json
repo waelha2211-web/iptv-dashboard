@@ -29,7 +29,7 @@
    "type": "film",
    "genre": "أكشن/رومانسي",
    "duration": "2:04",
-   "rating": "",
+   "rating": "+16",
    "url": "https://play.yango.com/ar/movies/film/ff0dd744ecc641b7a24549b20ffe2316",
    "embed": null,
    "poster": "https://ott-avatars.akamaized.net/get-ott/12808873/2a000001936349eb1468f8da45db040dadd0/1200x630",
@@ -37,7 +37,8 @@
    "source": "Yango Play (منصة مرخّصة)",
    "license": "رابط لصفحة الفيلم على منصة مرخّصة — بدون تضمين",
    "yearVerifiedFrom": "صفحة المنصة + ويكيبيديا/elcinema",
-   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان"
+   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان",
+   "ratingNote": "التصنيف العمري +16 بحسب elcinema/السينما.كوم، تُحقق 2027-01-01"
   },
   {
    "series": null,
@@ -156,7 +157,7 @@
    "type": "film",
    "genre": "كوميدي/أكشن",
    "duration": "1:31",
-   "rating": "",
+   "rating": "+12",
    "url": "https://shahid.mbc.net/ar/movies/%D8%A3%D8%AD%D9%85%D8%AF-%D9%88%D8%A3%D8%AD%D9%85%D8%AF/movie-49923643017046",
    "embed": null,
    "poster": "https://shahid.mbc.net/mediaObject/6a1a539d-bb86-4bd1-8aee-de9ac71048ad?height=720&width=1280&croppingPoint=&version=1&type=jpg",
@@ -164,7 +165,8 @@
    "source": "شاهد Shahid (منصة مرخّصة)",
    "license": "رابط لصفحة الفيلم على منصة مرخّصة — بدون تضمين",
    "yearVerifiedFrom": "صفحة المنصة + ويكيبيديا/elcinema",
-   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان"
+   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان",
+   "ratingNote": "تصنيف الرقابة المصرية +12 بحسب elcinema، تُحقق 2027-01-01"
   },
   {
    "series": null,
@@ -174,7 +176,7 @@
    "type": "film",
    "genre": "مغامرة/أكشن",
    "duration": "2:02",
-   "rating": "",
+   "rating": "PG15",
    "url": "https://shahid.mbc.net/ar/movies/%D8%AF%D8%B1%D9%88%D9%8A%D8%B4/movie-49923579101426",
    "embed": null,
    "poster": "https://shahid.mbc.net/mediaObject/b33e3f4b-ff42-444d-911d-56fbca69a635?height=720&width=1280&croppingPoint=&version=1&type=jpg",
@@ -182,7 +184,8 @@
    "source": "شاهد Shahid (منصة مرخّصة)",
    "license": "رابط لصفحة الفيلم على منصة مرخّصة — بدون تضمين",
    "yearVerifiedFrom": "صفحة المنصة + ويكيبيديا/elcinema",
-   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان"
+   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان",
+   "ratingNote": "التصنيف PG15 بحسب صفحة عرض الفيلم، تُحقق 2027-01-01"
   },
   {
    "series": null,
@@ -192,7 +195,7 @@
    "type": "film",
    "genre": "أكشن",
    "duration": "1:41",
-   "rating": "",
+   "rating": "جمهور عام",
    "url": "https://shahid.mbc.net/ar/movies/%D8%A7%D9%84%D8%B3%D8%B1%D8%A8/movie-49923248482465",
    "embed": null,
    "poster": "https://shahid.mbc.net/mediaObject/25446a74-f56f-449a-a5a0-0ace323eed4c?height=720&width=1280&croppingPoint=&version=1&type=jpg",
@@ -200,7 +203,8 @@
    "source": "شاهد Shahid (منصة مرخّصة)",
    "license": "رابط لصفحة الفيلم على منصة مرخّصة — بدون تضمين",
    "yearVerifiedFrom": "صفحة المنصة + ويكيبيديا/elcinema",
-   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان"
+   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان",
+   "ratingNote": "تصنيف السينما.كوم: الجمهور العام، تُحقق 2027-01-01"
   },
   {
    "series": null,
@@ -210,7 +214,7 @@
    "type": "film",
    "genre": "إثارة/أكشن",
    "duration": "2:48",
-   "rating": "",
+   "rating": "جمهور عام",
    "url": "https://shahid.mbc.net/ar/movies/%D9%83%D9%8A%D8%B1%D8%A9-%D9%88%D8%A7%D9%84%D8%AC%D9%86/movie-979138",
    "embed": null,
    "poster": "https://shahid.mbc.net/mediaObject/2024/AMR-EID/untitled/ThumpAR_Keerah_Wel_Gen/original/ThumpAR_Keerah_Wel_Gen.jpg?height=720&width=1280&croppingPoint=&version=1&type=jpg",
@@ -218,7 +222,8 @@
    "source": "شاهد Shahid (منصة مرخّصة)",
    "license": "رابط لصفحة الفيلم على منصة مرخّصة — بدون تضمين",
    "yearVerifiedFrom": "صفحة المنصة + ويكيبيديا/elcinema",
-   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان"
+   "linkChecked": "2027-01-01 — صفحة الفيلم فتحت 200 وog:title يطابق العنوان",
+   "ratingNote": "يُعرض بدون تصنيف عمري (جمهور عام)، تُحقق 2027-01-01"
   }
  ],
  "verifiedAt": "2027-01-01",
