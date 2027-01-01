@@ -673,8 +673,9 @@ async function loadLibraryFile(url) {
   }
 }
 
-// المكتبة ملفان: library.json للحلقات المضمّنة، وfilms.json لبطاقات
-// الأفلام «افتح على المنصة». فشل أحدهما لا يُسقط الثاني.
+// المكتبة ملفان: library.json للحلقات المضمّنة، وfilms.json للأفلام:
+// منها ما يشتغل داخل المنصة بتضمين يوتيوب رسمي، ومنها بطاقات
+// «افتح على المنصة». فشل أحدهما لا يُسقط الثاني.
 async function loadLibrary() {
   const [episodes, films] = await Promise.all([
     loadLibraryFile(LIBRARY_URL),
@@ -979,9 +980,20 @@ function renderLibrary() {
     };
     grid.appendChild(card);
   });
-  standalone
-    .sort((a, b) => (a.externalOnly ? 1 : 0) - (b.externalOnly ? 1 : 0))
-    .forEach(item => grid.appendChild(libraryEpisodeCard(item)));
+  // الأفلام قسمان واضحان: ما يشتغل داخل المنصة أولاً، ثم ما يفتح
+  // على منصته الخارجية، حتى يعرف المشاهد قبل الضغط أين سيشاهد.
+  const internalFilms = standalone.filter(item => !item.externalOnly);
+  const externalFilms = standalone.filter(item => item.externalOnly);
+  const filmSection = (label, films) => {
+    if (!films.length) return;
+    const head = document.createElement('h3');
+    head.className = 'library-series-head';
+    head.innerHTML = `${label} <span>(${films.length} ${films.length === 1 ? 'فيلم' : 'أفلام'})</span>`;
+    grid.appendChild(head);
+    films.forEach(item => grid.appendChild(libraryEpisodeCard(item)));
+  };
+  filmSection('▶️ أفلام تشتغل داخل المنصة', internalFilms);
+  filmSection('🌍 على المنصة — تفتح خارجياً', externalFilms);
 }
 
 function libraryEpisodeCard(item) {
