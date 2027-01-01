@@ -640,6 +640,11 @@ a.library-play { text-decoration: none; display: inline-block; }
   margin: 0 auto 16px;
 }
 .library .video-container {
+  /* الملتصق بالمكتبة هو .player-area وحده؛ إلغاء sticky الفيديو
+     تبع وضع القنوات على الهاتف حتى لا يغطي صف المعلومات تحته */
+  position: relative;
+  top: auto;
+  z-index: auto;
   flex: none;
   /* سقف الارتفاع 45dvh حتى يبقى تحت المشغّل الملتصق مكان حقيقي
      لتصفح البطاقات والتنقل بين المسلسلات أثناء التشغيل، خصوصاً
